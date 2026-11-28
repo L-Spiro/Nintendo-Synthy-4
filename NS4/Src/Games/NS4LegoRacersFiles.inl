@@ -22,9 +22,9 @@
 #define NS4_ANTI_ALIASING_HZ				20000.0
 
 
-{ u8"LEGO Racers (U) (M10) 00000000 0024F9D8.mid", u8"LEGO Racers (U) (M10) 00000000 0024F9D8.mid TrackParseDebug.txt", u8"00000000 0024F9D8", 0 },
-{ u8"LEGO Racers (U) (M10) 00000001 00253312.mid", u8"LEGO Racers (U) (M10) 00000001 00253312.mid TrackParseDebug.txt", u8"00000001 00253312", 0 },
-{ u8"LEGO Racers (U) (M10) 00000002 0025626A.mid", u8"LEGO Racers (U) (M10) 00000002 0025626A.mid TrackParseDebug.txt", u8"00000002 0025626A", 0 },
+{ u8"LEGO Racers (U) (M10) 00000000 0024F9D8.mid", u8"LEGO Racers (U) (M10) 00000000 0024F9D8.mid TrackParseDebug.txt", u8"Main Menu", 0 },
+{ u8"LEGO Racers (U) (M10) 00000001 00253312.mid", u8"LEGO Racers (U) (M10) 00000001 00253312.mid TrackParseDebug.txt", u8"Build", 0 },
+{ u8"LEGO Racers (U) (M10) 00000002 0025626A.mid", u8"LEGO Racers (U) (M10) 00000002 0025626A.mid TrackParseDebug.txt", u8"1st Place Circuit", 0 },
 { u8"LEGO Racers (U) (M10) 00000003 0025683C.mid", u8"LEGO Racers (U) (M10) 00000003 0025683C.mid TrackParseDebug.txt", u8"00000003 0025683C", 0 },
 { u8"LEGO Racers (U) (M10) 00000004 00256E52.mid", u8"LEGO Racers (U) (M10) 00000004 00256E52.mid TrackParseDebug.txt", u8"00000004 00256E52", 0 },
 { u8"LEGO Racers (U) (M10) 00000005 00257716.mid", u8"LEGO Racers (U) (M10) 00000005 00257716.mid TrackParseDebug.txt", u8"00000005 00257716", 0 },
