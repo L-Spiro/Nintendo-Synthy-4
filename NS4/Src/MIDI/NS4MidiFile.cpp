@@ -188,6 +188,8 @@ namespace ns4 {
 		m_sMutedDriverTracks.clear();
 		m_sMutedDriverSounds.clear();
 		m_vSngSetBytes.clear();
+		m_i16SngTempoScale = 0x80;
+		m_fSngFreqOffset = 0.0f;
 		m_ui32DriverBank = 0;
 		m_ui64DriverRenderTicks = 0;
 		m_hHeader.ui16Division = 0;
@@ -1160,6 +1162,8 @@ namespace ns4 {
 		sdDriver.SetMasterVolume( m_sSettings.ui16SngMasterVolume );
 		sdDriver.SetReverbBase( m_sSettings.ui8SngReverbBase );
 		sdDriver.SetUpdateRate( m_sSettings.ui32SngUpdateHz );
+		sdDriver.SetTempoScale( m_i16SngTempoScale );
+		sdDriver.SetFreqOffset( m_fSngFreqOffset );
 		sdDriver.Play( m_sSettings.ui32Bank, m_sSettings.ui32SngFlags, m_vSngDetune, ui64MaxTicks, true, vSngTracks );
 		for ( size_t I = 0; I < sdDriver.Warnings().size(); ++I ) {
 			std::printf( "SNG: %s\r\n", sdDriver.Warnings()[I].c_str() );
@@ -1422,6 +1426,8 @@ namespace ns4 {
 		m_sMutedDriverTracks.clear();
 		m_sMutedDriverSounds.clear();
 		m_vSngSetBytes.clear();
+		m_i16SngTempoScale = 0x80;
+		m_fSngFreqOffset = 0.0f;
 		m_ui32DriverBank = 0;
 		m_kdKonami = CKonamiDriver();
 		m_sdSng = CSngDriver();
@@ -2733,6 +2739,14 @@ namespace ns4 {
 					case NS4_E_SNG_SET_BYTE : {
 						// SNG songs are played by their driver as soon as the debug file is loaded, so the bytes are replaced then.
 						m_vSngSetBytes.push_back( std::make_pair( _pmMods[I].ui32Operand0, uint8_t( _pmMods[I].ui32Operand1 ) ) );
+						break;
+					}
+					case NS4_E_SNG_SET_TEMPO_SCALE : {
+						m_i16SngTempoScale = int16_t( _pmMods[I].ui32Operand0 );
+						break;
+					}
+					case NS4_E_SNG_SET_FREQ_OFFSET : {
+						m_fSngFreqOffset = float( _pmMods[I].dOperandDouble0 );
 						break;
 					}
 					case NS4_E_MUTE_INST : {

@@ -16,6 +16,8 @@ namespace ns4 {
 		m_ui32Bank( 0 ),
 		m_ui16MasterVolume( 0x7FFF ),
 		m_ui8ReverbBase( 0 ),
+		m_i16TempoScale( 0x80 ),
+		m_fFreqOffset( 0.0f ),
 		m_ui32UpdateHz( 60 ),
 		m_pscChannel( nullptr ),
 		m_stChannel( 0 ),
@@ -651,7 +653,9 @@ namespace ns4 {
 		_scChannel.ui8OldPan = 0xFF;
 		_scChannel.fOldFrequency = 99.9f;
 
-		_scChannel.ui16ChannelTempo = _scChannel.ui16ChannelTempoSave = uint16_t( 96 * 256 / m_ui32UpdateHz );
+		_scChannel.ui16ChannelTempoSave = uint16_t( 96 * 256 / m_ui32UpdateHz );
+		_scChannel.ui16ChannelTempo = uint16_t( (int32_t( _scChannel.ui16ChannelTempoSave ) * m_i16TempoScale) >> 7 );
+		_scChannel.fFreqOffset = m_fFreqOffset;
 		_scChannel.ui16Length = 1;
 		_scChannel.ui8DefaultVelocity = 127;
 		_scChannel.ui8Volume = 127;
@@ -661,7 +665,7 @@ namespace ns4 {
 		_scChannel.ui16ContPbRepeatCount = 1;
 		_scChannel.i16VolScale = 0x80;
 		_scChannel.i16PanScale = 0x80;
-		_scChannel.i16TemScale = 0x80;
+		_scChannel.i16TemScale = m_i16TempoScale;
 
 		// The default envelope.
 		_scChannel.ui8EnvSpeed = 1;

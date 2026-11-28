@@ -104,6 +104,21 @@ namespace ns4 {
 		void													SetReverbBase( uint8_t _ui8Base ) { m_ui8ReverbBase = _ui8Base; }
 
 		/**
+		 * Sets the tempo scale of every channel (MusHandleSetTempo(); 0x80 plays the song at its own tempo).
+		 *
+		 * \param _i16Scale The tempo scale (0x80 = 1.0).
+		 */
+		void													SetTempoScale( int16_t _i16Scale ) { m_i16TempoScale = _i16Scale; }
+
+		/**
+		 * Sets the frequency offset of every channel (MusHandleSetFreqOffset(); libmus starts at 0), which raises or lowers every
+		 *	note by the given number of semitones.
+		 *
+		 * \param _fOffset The offset in semitones.
+		 */
+		void													SetFreqOffset( float _fOffset ) { m_fFreqOffset = _fOffset; }
+
+		/**
 		 * Sets how many times per second the player runs (musConfig's update rate: 60 in most games, 50 on PAL, 30 in Quake II).  The
 		 *	tempo is divided by it and the player's callback asks to be called again after 1,000,000 / rate microseconds.
 		 *
@@ -363,6 +378,12 @@ namespace ns4 {
 
 		/** The effect-mix base given to each channel (MusHandleSetReverb()). */
 		uint8_t													m_ui8ReverbBase;
+
+		/** The tempo scale given to each channel (MusHandleSetTempo()). */
+		int16_t													m_i16TempoScale;
+
+		/** The frequency offset given to each channel in semitones (MusHandleSetFreqOffset()). */
+		float													m_fFreqOffset;
 
 		/** The number of player updates per second. */
 		uint32_t												m_ui32UpdateHz;
