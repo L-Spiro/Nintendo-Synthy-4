@@ -3,20 +3,18 @@
 #define NS4_YEAR							u8"1996"
 #define NS4_FOLDER							u8"Cruis'n USA"
 #define NS4_BANK							u8"00"
-//#define NS4_REVERB_TRACKS					1
-//#define NS4_REVERB							ns4::CReverb::NS4_T_BLAST_CORPS_0
-//#define NS4_ORIG_HZ							22047
+#define NS4_REVERB_TRACKS					1
+#define NS4_REVERB							ns4::CReverb::NS4_T_MISSION_IMPOSSIBLE_0
+#define NS4_ORIG_HZ							22047
 #define NS4_CURVE							40.0
 #define NS4_OUT_DIRECTORY					u8"C:\\N64OST\\Cruis'n USA\\"
 #define NS4_OUT_DIRECTORY_NUMBERS			NS4_OUT_DIRECTORY u8"Numbered\\"
-#define NS4_IGNORE_REVERB					true
 #define NS4_NO_PROGRAM_CHANGE_SORT			true
-#define NS4_ENV_MULTIPLIER					(1.0)
-//#define NS4_OVERSAMPLING_BW					1000.0
-#define NS4_ROOT_OFFSET						6
-//#define NS4_PERC_CHANNEL					9
-#define NS4_WET_FILTER_FREQ					0.0//(NS4_ORIG_HZ / 2.0)
-//#define NS4_ENV_MULTIPLIER					(2.0)
+#define NS4_PROG_CHANGE_SETS_VOL_PAN		false
+#define NS4_ADSR_IN_MIDI					false
+#define NS4_ENV_MULTIPLIER					(1.0 / 1.0)
+#define NS4_REL_MULTIPLIER					(1.0 / 8.0)
+#define NS4_PITCH_RANGE						1200
 
 #define NS4_OVERSAMPLING					(1 << 2)
 #define NS4_OVERSAMPLING_BW					22050.0 / 2.0
@@ -185,14 +183,12 @@
 		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 468750 },
 	}
 },
-
-{ u8"Cruis'n USA (U) (V1.2) 000000A1 0072E778.mid", u8"Cruis'n USA (U) (V1.2) 000000A1 0072E778.mid TrackParseDebug.txt", u8"Bluegrass Boogie", 0,
+{ u8"Cruis'n USA (U) (V1.2) 000000A9 00740F28.mid", u8"Cruis'n USA (U) (V1.2) 000000A9 00740F28.mid TrackParseDebug.txt", u8"Redline Shuffle", 0,
 	1,
 	{
-		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 267857 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 297030 },
 	}
 },
-
 { u8"Cruis'n USA (U) (V1.2) 000000A3 00733158.mid", u8"Cruis'n USA (U) (V1.2) 000000A3 00733158.mid TrackParseDebug.txt", u8"House Special", 0,
 	2,
 	{
@@ -200,6 +196,33 @@
 		{ NS4_ADD_MIDI_FILE( u8"Cruis'n USA (U) (V1.2) 000000A3 00733158_AdditionalPart1.mid", false ) },
 	}
 },
+{ u8"Cruis'n USA (U) (V1.2) 000000AB 00749300.mid", u8"Cruis'n USA (U) (V1.2) 000000AB 00749300.mid TrackParseDebug.txt", u8"Deadwood Ride", 0,
+	2,
+	{
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 444444 },
+		{ NS4_ADD_MIDI_FILE( u8"Cruis'n USA (U) (V1.2) 000000AB 00749300_AdditionalPart1.mid", false ) },
+	}
+},
+{ u8"Cruis'n USA (U) (V1.2) 000000AA 00742778.mid", u8"Cruis'n USA (U) (V1.2) 000000AA 00742778.mid TrackParseDebug.txt", u8"Tubular Surf", 0,
+	1,
+	{
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 348837 },
+	}
+},
+{ u8"Cruis'n USA (U) (V1.2) 000000A8 0073D8B8.mid", u8"Cruis'n USA (U) (V1.2) 000000A8 0073D8B8.mid TrackParseDebug.txt", u8"Roadkill Jam", 0,
+	1,
+	{
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 400000 },
+	}
+},
+{ u8"Cruis'n USA (U) (V1.2) 000000A1 0072E778.mid", u8"Cruis'n USA (U) (V1.2) 000000A1 0072E778.mid TrackParseDebug.txt", u8"Bluegrass Boogie", 0,
+	1,
+	{
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 267857 },
+	}
+},
+
+
 //{ u8"Cruis'n USA (U) (V1.2) 000000A3 00733158_AdditionalPart1.mid", u8"Cruis'n USA (U) (V1.2) 000000A3 00733158_AdditionalPart1.mid TrackParseDebug.txt", u8"000000A3 00733158_AdditionalPart1", 0 },
 
 
@@ -210,31 +233,10 @@
 		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 400000 },
 	}
 },
-{ u8"Cruis'n USA (U) (V1.2) 000000A8 0073D8B8.mid", u8"Cruis'n USA (U) (V1.2) 000000A8 0073D8B8.mid TrackParseDebug.txt", u8"Roadkill Jam", 0,
-	1,
-	{
-		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 400000 },
-	}
-},
-{ u8"Cruis'n USA (U) (V1.2) 000000A9 00740F28.mid", u8"Cruis'n USA (U) (V1.2) 000000A9 00740F28.mid TrackParseDebug.txt", u8"Redline Shuffle", 0,
-	1,
-	{
-		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 297030 },
-	}
-},
-{ u8"Cruis'n USA (U) (V1.2) 000000AA 00742778.mid", u8"Cruis'n USA (U) (V1.2) 000000AA 00742778.mid TrackParseDebug.txt", u8"Tubular Surf", 0,
-	1,
-	{
-		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 348837 },
-	}
-},
-{ u8"Cruis'n USA (U) (V1.2) 000000AB 00749300.mid", u8"Cruis'n USA (U) (V1.2) 000000AB 00749300.mid TrackParseDebug.txt", u8"Deadwood Ride", 0,
-	2,
-	{
-		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_TEMPO_BY_MPQN, 0, 444444 },
-		{ NS4_ADD_MIDI_FILE( u8"Cruis'n USA (U) (V1.2) 000000AB 00749300_AdditionalPart1.mid", false ) },
-	}
-},
+
+
+
+
 //{ u8"Cruis'n USA (U) (V1.2) 000000AB 00749300_AdditionalPart1.mid", u8"Cruis'n USA (U) (V1.2) 000000AB 00749300_AdditionalPart1.mid TrackParseDebug.txt", u8"000000AB 00749300_AdditionalPart1", 0 },
 { u8"Cruis'n USA (U) (V1.2) 000000AC 0074DC10.mid", u8"Cruis'n USA (U) (V1.2) 000000AC 0074DC10.mid TrackParseDebug.txt", u8"Won the Race", 0,
 	1,
