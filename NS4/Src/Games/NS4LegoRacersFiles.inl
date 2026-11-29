@@ -22,6 +22,15 @@
 #define NS4_ANTI_ALIASING_HZ				20000.0
 
 { u8"LEGO Racers (U) (M10) 00000014 0026536C.mid", u8"LEGO Racers (U) (M10) 00000014 0026536C.mid TrackParseDebug.txt", u8"Nintendo 64 Logo", 0 },
+{ u8"LEGO Racers (U) (M10) 00000013 00264D80.mid", u8"LEGO Racers (U) (M10) 00000013 00264D80.mid TrackParseDebug.txt", u8"LEGO Media Logo", 0 },
+{ u8"LEGO Racers (U) (M10) 00000010 0025EE04.mid", u8"LEGO Racers (U) (M10) 00000010 0025EE04.mid TrackParseDebug.txt", u8"High Voltage Software Logo", 0,
+	2,
+	{
+		{ NS4_SET_CURSOR_BY_TIME( 482.0 * 480.0 / NS4_ORIG_HZ ), },
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_TRIM_OPENING_SILENCE_TO_CURSOR },
+	}
+},
+{ u8"LEGO Racers (U) (M10) 00000011 0025F3B4.mid", u8"LEGO Racers (U) (M10) 00000011 0025F3B4.mid TrackParseDebug.txt", u8"Intro", 0 },
 { u8"LEGO Racers (U) (M10) 00000000 0024F9D8.mid", u8"LEGO Racers (U) (M10) 00000000 0024F9D8.mid TrackParseDebug.txt", u8"Main Menu", 0 },
 { u8"LEGO Racers (U) (M10) 00000001 00253312.mid", u8"LEGO Racers (U) (M10) 00000001 00253312.mid TrackParseDebug.txt", u8"Build", 0 },
 { u8"LEGO Racers (U) (M10) 0000004A 00FC57EE.mid", u8"LEGO Racers (U) (M10) 0000004A 00FC57EE.mid TrackParseDebug.txt", u8"Test Track", 0 },
@@ -72,15 +81,15 @@
 { u8"LEGO Racers (U) (M10) 00000012 0026130A.mid", u8"LEGO Racers (U) (M10) 00000012 0026130A.mid TrackParseDebug.txt", u8"Credits", 0 },
 
 
-{ u8"LEGO Racers (U) (M10) 00000010 0025EE04.mid", u8"LEGO Racers (U) (M10) 00000010 0025EE04.mid TrackParseDebug.txt", u8"00000010 0025EE04", 0 },	// Needs identifying and for the opening silence to be removed.
-{ u8"LEGO Racers (U) (M10) 00000011 0025F3B4.mid", u8"LEGO Racers (U) (M10) 00000011 0025F3B4.mid TrackParseDebug.txt", u8"00000011 0025F3B4", 0 },	// Needs identifying.
-
-{ u8"LEGO Racers (U) (M10) 00000013 00264D80.mid", u8"LEGO Racers (U) (M10) 00000013 00264D80.mid TrackParseDebug.txt", u8"00000013 00264D80", 0 },	// Needs identifying.
 
 
 
 
-{ u8"LEGO Racers (U) (M10) 00000019 00948328.mid", u8"LEGO Racers (U) (M10) 00000019 00948328.mid TrackParseDebug.txt", u8"00000019 00948328", 0 },	// Needs identifying.
+
+
+
+
+//{ u8"LEGO Racers (U) (M10) 00000019 00948328.mid", u8"LEGO Racers (U) (M10) 00000019 00948328.mid TrackParseDebug.txt", u8"Race Start", 0 },
 
 //{ u8"LEGO Racers (U) (M10) 0000001B 0094A4BE.mid", u8"LEGO Racers (U) (M10) 0000001B 0094A4BE.mid TrackParseDebug.txt", u8"Race Win", 0 },
 //{ u8"LEGO Racers (U) (M10) 0000001C 0094AAEA.mid", u8"LEGO Racers (U) (M10) 0000001C 0094AAEA.mid TrackParseDebug.txt", u8"Race Lose", 0 },
