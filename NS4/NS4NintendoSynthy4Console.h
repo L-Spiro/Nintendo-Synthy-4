@@ -410,7 +410,7 @@ int oldmain() {
 //#include "Src/Games/NS4CaliforniaSpeedFiles.inl"
 //#include "Src/Games/NS4CruisnWorldFiles.inl"
 //#include "Src/Games/NS4CruisnExoticaFiles.inl"
-#include "Src/Games/NS4CruisnUsaFiles.inl"
+//#include "Src/Games/NS4CruisnUsaFiles.inl"
 //#include "Src/Games/NS4Rush2Files.inl"
 //#include "Src/Games/NS4SanFranciscoRushFiles.inl"
 //#include "Src/Games/NS4MickeysSpeedwayUsaFiles.inl"
@@ -527,6 +527,7 @@ int oldmain() {
 //#include "Src/Games/NS4InternationalSuperstarSoccer2000Files.inl"
 //#include "Src/Games/NS4MysticalNinjaStarringGoemonFiles.inl"
 //#include "Src/Games/NS4NaganoWinterOlympics98Files.inl"
+//#include "Src/Games/NS4MahjongMasterFiles.inl"
 //#include "Src/Games/NS4LegoRacersFiles.inl"
 //#include "Src/Games/NS4LodeRunner3DFiles.inl"
 //#include "Src/Games/NS4MarioGolfFiles.inl"
@@ -534,6 +535,8 @@ int oldmain() {
 //#include "Src/Games/NS4CommandAndConquerFiles.inl"
 //#include "Src/Games/NS4QuakeIIFiles.inl"
 //#include "Src/Games/NS4WinBackCovertOperationsFiles.inl"
+#include "Src/Games/NS4MarioNoPhotopieFiles.inl"
+//#include "Src/Games/NS4BatmanBeyondReturnOfTheJokerFiles.inl"
 #else
 		{}
 #endif

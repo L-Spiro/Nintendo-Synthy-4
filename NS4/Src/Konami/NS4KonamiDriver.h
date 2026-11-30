@@ -183,6 +183,9 @@ namespace ns4 {
 		/** Instrument tables for Mystical Ninja Starring Goemon (U). */
 		static const NS4_KON_TABLES								m_ktMysticalNinjaStarringGoemonU;
 
+		/** Instrument tables for Mahjong Master (J). */
+		static const NS4_KON_TABLES								m_ktMahjongMasterJ;
+
 
 	protected :
 		// == Enumerations.
