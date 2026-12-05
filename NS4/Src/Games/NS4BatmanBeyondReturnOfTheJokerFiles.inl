@@ -1,6 +1,6 @@
 ﻿#define NS4_GAME							u8"Batman Beyond: Return of the Joker"
 #define NS4_YEAR							u8"2000"
-#define NS4_FOLDER							u8"Batman Beyond - Return of the Joker"
+#define NS4_FOLDER							u8"Batman Beyond Return of the Joker"
 #define NS4_BANK							u8"00"
 #define NS4_REVERB_TRACKS					1
 #define NS4_REVERB							ns4::CReverb::NS4_T_LIBULTRA_BIGROOM_0
@@ -21,8 +21,8 @@
 #define NS4_ANTI_ALIASING_LEVEL				2
 #define NS4_ANTI_ALIASING_HZ				20000.0
 
-{ u8"Batman Beyond - Return of the Joker (U) 00000000 0039F730.mid", u8"Batman Beyond - Return of the Joker (U) 00000000 0039F730.mid TrackParseDebug.txt", u8"00000000 0039F730", 0 },
-{ u8"Batman Beyond - Return of the Joker (U) 00000001 0039F7F0.mid", u8"Batman Beyond - Return of the Joker (U) 00000001 0039F7F0.mid TrackParseDebug.txt", u8"00000001 0039F7F0", 0 },
-{ u8"Batman Beyond - Return of the Joker (U) 00000002 0039F8A0.mid", u8"Batman Beyond - Return of the Joker (U) 00000002 0039F8A0.mid TrackParseDebug.txt", u8"00000002 0039F8A0", 0 },
-{ u8"Batman Beyond - Return of the Joker (U) 00000003 0039F950.mid", u8"Batman Beyond - Return of the Joker (U) 00000003 0039F950.mid TrackParseDebug.txt", u8"00000003 0039F950", 0 },
-{ u8"Batman Beyond - Return of the Joker (U) 00000004 0039F9F0.mid", u8"Batman Beyond - Return of the Joker (U) 00000004 0039F9F0.mid TrackParseDebug.txt", u8"00000004 0039F9F0", 0 },
+{ u8"Batman Beyond - Return of the Joker (U) 00000000 0039F730.mid", u8"Batman Beyond - Return of the Joker (U) 00000000 0039F730.mid TrackParseDebug.txt", u8"Title Screen", 0 },
+{ u8"Batman Beyond - Return of the Joker (U) 00000004 0039F9F0.mid", u8"Batman Beyond - Return of the Joker (U) 00000004 0039F9F0.mid TrackParseDebug.txt", u8"Cutscene", 0 },
+{ u8"Batman Beyond - Return of the Joker (U) 00000001 0039F7F0.mid", u8"Batman Beyond - Return of the Joker (U) 00000001 0039F7F0.mid TrackParseDebug.txt", u8"Stage Theme 1", 0 },
+{ u8"Batman Beyond - Return of the Joker (U) 00000002 0039F8A0.mid", u8"Batman Beyond - Return of the Joker (U) 00000002 0039F8A0.mid TrackParseDebug.txt", u8"Stage Theme 2", 0 },
+{ u8"Batman Beyond - Return of the Joker (U) 00000003 0039F950.mid", u8"Batman Beyond - Return of the Joker (U) 00000003 0039F950.mid TrackParseDebug.txt", u8"Boss Battle", 0 },

@@ -240,6 +240,7 @@
     <None Include="Src\Games\NS4AutomobiliLamborghiniFiles.inl" />
     <None Include="Src\Games\NS4BanjoKazooieFiles.inl" />
     <None Include="Src\Games\NS4BanjoTooieFiles.inl" />
+    <None Include="Src\Games\NS4BatmanBeyondReturnOfTheJokerFiles.inl" />
     <None Include="Src\Games\NS4BattleTanxFiles.inl" />
     <None Include="Src\Games\NS4BattleTanxGlobalAssaultFiles.inl" />
     <None Include="Src\Games\NS4BattlezoneRiseOfTheBlackDogsFiles.inl" />
@@ -262,6 +263,8 @@
     <None Include="Src\Games\NS4GaspFightersNextreamFiles.inl" />
     <None Include="Src\Games\NS4HyperOlympicsInNagano64Files.inl" />
     <None Include="Src\Games\NS4InternationalSuperstarSoccer2000Files.inl" />
+    <None Include="Src\Games\NS4MahjongMasterFiles.inl" />
+    <None Include="Src\Games\NS4MarioNoPhotopieFiles.inl" />
     <None Include="Src\Games\NS4MysticalNinjaStarringGoemonFiles.inl" />
     <None Include="Src\Games\NS4NaganoWinterOlympics98Files.inl" />
     <None Include="Src\Games\NS4LegoRacersFiles.inl" />

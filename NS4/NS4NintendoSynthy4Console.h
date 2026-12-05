@@ -432,7 +432,7 @@ int oldmain() {
 //#include "Src/Games/NS4Glover2PrototypeFiles.inl"
 //#include "Src/Games/NS4ArmyMenAirCombatFiles.inl"
 //#include "Src/Games/NS4ArmyMenSargesHeroesFiles.inl"
-//#include "Src/Games/NS4ArmyMenSargesHeroes2Files.inl"
+#include "Src/Games/NS4ArmyMenSargesHeroes2Files.inl"
 //#include "Src/Games/NS4Gex3DeepCoverGeckoFiles.inl"
 //#include "Src/Games/NS4Gex64EnterTheGeckoFiles.inl"
 //#include "Src/Games/NS4MonopolyFiles.inl"
@@ -535,7 +535,7 @@ int oldmain() {
 //#include "Src/Games/NS4CommandAndConquerFiles.inl"
 //#include "Src/Games/NS4QuakeIIFiles.inl"
 //#include "Src/Games/NS4WinBackCovertOperationsFiles.inl"
-#include "Src/Games/NS4MarioNoPhotopieFiles.inl"
+//#include "Src/Games/NS4MarioNoPhotopieFiles.inl"
 //#include "Src/Games/NS4BatmanBeyondReturnOfTheJokerFiles.inl"
 #else
 		{}
@@ -730,6 +730,11 @@ int oldmain() {
 #ifdef NS4_AFTERTOUCH_MODS_VIB_TREM
 		ns4::CMidiFile::m_sSettings.bAfterTouchModsVibAndTrem = NS4_AFTERTOUCH_MODS_VIB_TREM;
 #endif	// NS4_AFTERTOUCH_MODS_VIB_TREM
+#ifdef NS4_AFTERTOUCH_SETS_VELOCITY
+		ns4::CMidiFile::m_sSettings.bAfterTouchSetsVelocity = NS4_AFTERTOUCH_SETS_VELOCITY;
+#else
+		ns4::CMidiFile::m_sSettings.bAfterTouchSetsVelocity = false;
+#endif	// NS4_AFTERTOUCH_SETS_VELOCITY
 #ifdef NS4_MOD_WHEEL_VIB_TREM
 		ns4::CMidiFile::m_sSettings.bModWheelVibAndTrem = NS4_MOD_WHEEL_VIB_TREM;
 #endif	// NS4_MOD_WHEEL_VIB_TREM
@@ -1022,6 +1027,11 @@ int oldmain() {
 #ifdef NS4_IGNORE_VIBRATO
 		ns4::CMidiFile::m_sSettings.bIgnoreVibrato = NS4_IGNORE_VIBRATO;
 #endif	// NS4_IGNORE_VIBRATO
+#ifdef NS4_IGNORE_TREMOLO
+		ns4::CMidiFile::m_sSettings.bIgnoreTremolo = NS4_IGNORE_TREMOLO;
+#else
+		ns4::CMidiFile::m_sSettings.bIgnoreTremolo = false;
+#endif	// NS4_IGNORE_TREMOLO
 #ifdef NS4_NO_PROGRAM_CHANGE_SORT
 		ns4::CMidiFile::m_sSettings.bNoSortProgramChange = NS4_NO_PROGRAM_CHANGE_SORT;
 #endif	// NS4_NO_PROGRAM_CHANGE_SORT

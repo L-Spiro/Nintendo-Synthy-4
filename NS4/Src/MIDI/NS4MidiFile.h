@@ -18,6 +18,7 @@
 #define NS4_LOOP_END						103
 #define NS4_TRACK_MASTER_VOL				0x80
 #define NS4_TRACK_PITCH_SCALE				0x81
+#define NS4_AFTERTOUCH_VEL_RAMP				(1000.0 / 1000000.0)
 // == EAD controls.
 #define NS4_SEQ_BEGIN_JMP					0xF8
 #define NS4_SEQ_JMP_BACK					0xF7
@@ -545,6 +546,9 @@ namespace ns4 {
 			/** If set, vibrato is ignored. */
 			bool						bIgnoreVibrato = false;
 
+			/** If set, tremolo is ignored (for games whose sequence player is given no oscillator callbacks, so the instruments' tremolo settings do nothing). */
+			bool						bIgnoreTremolo = false;
+
 			/** If set (default), program changes also update the track's current volume and pan with the instrument volume and pan. */
 			bool						bProgChangeSetsVolAndPan = true;
 
@@ -577,6 +581,9 @@ namespace ns4 {
 
 			/** if true, aftertouch is used to modulate vibrato and tremolo. */
 			bool						bAfterTouchModsVibAndTrem = false;
+
+			/** If true, aftertouch replaces the velocity of notes that are already playing, as libultra's sequence player does (channel pressure for every voice on the channel, key pressure for the voices playing that key). */
+			bool						bAfterTouchSetsVelocity = false;
 
 			/** If true, the modulation wheel (NS4_C_MODULATION) drives each note's vibrato and tremolo from its instrument's rates and depths (NS4_MOD_LFO), replacing the instrument's vibrato and tremolo types. */
 			bool						bModWheelVibAndTrem = false;
@@ -2749,6 +2756,7 @@ namespace ns4 {
 			CEnvelope					eEnvelope;
 			CLinearInterpolator			liVolumeInterpolator;
 			CLinearInterpolator			liPanInterpolator;
+			CLinearInterpolator			liVelocityInterpolator;
 			NS4_VIBRATO_ADSR			vaVibratoAdsr;
 			NS4_TREMOLO_ADSR			taTremoloAdsr;
 			NS4_VIBRATO					vVibrato;
@@ -2789,7 +2797,8 @@ namespace ns4 {
 				vaVibratoAdsr( _uiGameSamplingRate, _uiMasterSamplingRate ),
 				taTremoloAdsr( _uiGameSamplingRate, _uiMasterSamplingRate ),
 				liVolumeInterpolator( _ui8StartingVol, 4.0 / 22047.0 * _uiMasterSamplingRate ),
-				liPanInterpolator( _ui8StartingPan, 8.0 / 22047.0 * _uiMasterSamplingRate ) {
+				liPanInterpolator( _ui8StartingPan, 8.0 / 22047.0 * _uiMasterSamplingRate ),
+				liVelocityInterpolator( 127.0, NS4_AFTERTOUCH_VEL_RAMP * _uiMasterSamplingRate ) {
 				std::memset( sFilterSamplesB, 0, sizeof( sFilterSamplesB ) );
 				std::memset( sFilterSamplesA, 0, sizeof( sFilterSamplesA ) );
 				ui32DustSettle = max( _uiMasterSamplingRate / 10, 4 );
@@ -2825,6 +2834,7 @@ namespace ns4 {
 				eEnvelope.Tick();
 				liVolumeInterpolator.Tick();
 				liPanInterpolator.Tick();
+				liVelocityInterpolator.Tick();
 				vaVibratoAdsr.Tick();
 				taTremoloAdsr.Tick();
 				vVibrato.Tick();

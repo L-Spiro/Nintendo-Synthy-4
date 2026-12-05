@@ -1690,6 +1690,7 @@ namespace ns4 {
 						nNote.msInitialState = msState;
 						nNote.ui8Note = ui8ThisNote;
 						nNote.ui8Vel = ui8Vel;
+						nNote.liVelocityInterpolator.ForceSet( ui8Vel );
 						nNote.dPortamento = dPortamentoFrom;
 						nNote.dPortamentoStep = dPortamentoStep;
 						nNote.dPitchBend = liPitchBend.Value();
@@ -1834,7 +1835,7 @@ namespace ns4 {
 
 						// Vibrato.
 						uint8_t ui8Vib = uint8_t( nNote.psSoundbankSample->ui32VibratoType );
-						uint8_t ui8Trem = uint8_t( nNote.psSoundbankSample->ui32TremType );
+						uint8_t ui8Trem = m_sSettings.bIgnoreTremolo ? 0 : uint8_t( nNote.psSoundbankSample->ui32TremType );
 						if ( m_sSettings.bNAudioChannelControls ) {
 							// n_audio's oscillators: each field comes from its channel control if one was received since the program change, otherwise from the instrument.
 							uint16_t ui16Mask = msState.ui16NAudioChanMask;
@@ -2223,6 +2224,25 @@ namespace ns4 {
 				else if ( m_sSettings.ui8LpfControl && m_sSettings.ui8QControl && IsControllerOfType( teEvent, m_sSettings.ui8LpfControl ) || IsControllerOfType( teEvent, m_sSettings.ui8QControl ) ) {
 					bUpdateLpf = true;
 				}
+				else if ( m_sSettings.bAfterTouchSetsVelocity && IsChannelAfterTouch( teEvent ) ) {
+					// libultra's sequence player: channel pressure becomes the velocity of every voice on the channel, including voices in their release.
+					uint8_t ui8Val = ChannelAfterTouchValue( teEvent );
+					uint8_t ui8Chan = uint8_t( GetEventChannel( teEvent ) );
+					for ( auto J = vNotes.size(); J--; ) {
+						if ( vNotes[J].psSoundbankSample && vNotes[J].ui8Channel == ui8Chan ) {
+							vNotes[J].liVelocityInterpolator.Set( ui8Val );
+						}
+					}
+				}
+				else if ( m_sSettings.bAfterTouchSetsVelocity && IsNoteAfterTouch( teEvent ) ) {
+					// libultra's sequence player: key pressure becomes the velocity of the sounding voices playing that key.
+					uint8_t ui8Chan = uint8_t( GetEventChannel( teEvent ) );
+					for ( auto J = vNotes.size(); J--; ) {
+						if ( vNotes[J].bActive && vNotes[J].psSoundbankSample && vNotes[J].ui8Channel == ui8Chan && vNotes[J].ui8Note == teEvent.u.sMidi.ui8Parm0 ) {
+							vNotes[J].liVelocityInterpolator.Set( teEvent.u.sMidi.ui8Parm1 );
+						}
+					}
+				}
 				else if ( m_sSettings.bAfterTouchModsVibAndTrem && IsChannelAfterTouch( teEvent ) ) {
 					uint8_t ui8Val = ChannelAfterTouchValue( teEvent );
 					for ( auto J = vNotes.size(); J--; ) {
@@ -2319,7 +2339,12 @@ namespace ns4 {
 						dVal *= CWavLib::Pow( MidiLevelToLinear( vNotes[J].liVolumeInterpolator.Value() / 127.0, m_sSettings.dMainVolumeInterpretation ), m_sSettings.dTrackVolPow );
 						dVal *= MidiLevelToLinear( liMasterVol.Value() / 127.0, m_sSettings.dMasterLevelInterpretation );
 						dVal *= MidiLevelToLinear( msState.ui8State[NS4_TRACK_MASTER_VOL] / 255.0 );
-						dVal *= MidiLevelToLinear( vNotes[J].ui8Vel, m_sSettings.dVelocityInterpretation );
+						if ( m_sSettings.bAfterTouchSetsVelocity ) {
+							dVal *= MidiLevelToLinear( vNotes[J].liVelocityInterpolator.Value() / 127.0, m_sSettings.dVelocityInterpretation );
+						}
+						else {
+							dVal *= MidiLevelToLinear( vNotes[J].ui8Vel, m_sSettings.dVelocityInterpretation );
+						}
 						dVal *= MidiLevelToLinear( vNotes[J].psSoundbankSample->ui8Vol );
 						dVal *= CWavLib::Pow( liLinearVolScale.Value() / 128.0, m_sSettings.dLinearVolPow );
 						if ( m_sSettings.bExpressionScalesVolume ) {
