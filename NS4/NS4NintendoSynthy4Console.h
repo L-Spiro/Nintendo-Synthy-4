@@ -432,7 +432,7 @@ int oldmain() {
 //#include "Src/Games/NS4Glover2PrototypeFiles.inl"
 //#include "Src/Games/NS4ArmyMenAirCombatFiles.inl"
 //#include "Src/Games/NS4ArmyMenSargesHeroesFiles.inl"
-#include "Src/Games/NS4ArmyMenSargesHeroes2Files.inl"
+//#include "Src/Games/NS4ArmyMenSargesHeroes2Files.inl"
 //#include "Src/Games/NS4Gex3DeepCoverGeckoFiles.inl"
 //#include "Src/Games/NS4Gex64EnterTheGeckoFiles.inl"
 //#include "Src/Games/NS4MonopolyFiles.inl"
@@ -537,6 +537,7 @@ int oldmain() {
 //#include "Src/Games/NS4WinBackCovertOperationsFiles.inl"
 //#include "Src/Games/NS4MarioNoPhotopieFiles.inl"
 //#include "Src/Games/NS4BatmanBeyondReturnOfTheJokerFiles.inl"
+#include "Src/Games/NS4FightingForce64Files.inl"
 #else
 		{}
 #endif

@@ -260,6 +260,7 @@
     <None Include="Src\Games\NS4CastlevaniaLegacyOfDarknessFiles.inl" />
     <None Include="Src\Games\NS4CastlevaniaFiles.inl" />
     <None Include="Src\Games\NS4DeadlyArtsFiles.inl" />
+    <None Include="Src\Games\NS4FightingForce64Files.inl" />
     <None Include="Src\Games\NS4GaspFightersNextreamFiles.inl" />
     <None Include="Src\Games\NS4HyperOlympicsInNagano64Files.inl" />
     <None Include="Src\Games\NS4InternationalSuperstarSoccer2000Files.inl" />

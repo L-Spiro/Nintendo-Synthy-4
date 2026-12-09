@@ -2382,6 +2382,11 @@ namespace ns4 {
 									dR = m_i16LibultraEqPower[127-ui8Pan] / 32768.0;
 									break;
 								}
+								case NS4_EPT_LINEAR : {
+									dL = (127 - ui8Pan) / 127.0;
+									dR = ui8Pan / 127.0;
+									break;
+								}
 								default : {
 									dL = m_fStdPanTable[ui8Pan];
 									dR = m_fStdPanTable[127-ui8Pan];
@@ -2414,6 +2419,13 @@ namespace ns4 {
 									ui8Pan = uint8_t( std::clamp( i32Pan, 0, 127 ) );
 									dL = m_i16LibultraEqPower[ui8Pan] / 32768.0;
 									dR = m_i16LibultraEqPower[127-ui8Pan] / 32768.0;
+									break;
+								}
+								case NS4_EPT_LINEAR : {
+									double dPan = std::clamp( vNotes[J].liPanInterpolator.Value() - 0x40 + vNotes[J].psSoundbankSample->ui8Pan, 0.0, 127.0 );
+									ui8Pan = uint8_t( std::round( dPan ) );
+									dL = (127.0 - dPan) / 127.0;
+									dR = dPan / 127.0;
 									break;
 								}
 								default : {
@@ -5930,6 +5942,11 @@ namespace ns4 {
 						dR = m_i16LibultraEqPower[127-ui8Pan] / 32768.0;
 						break;
 					}
+					case NS4_EPT_LINEAR : {
+						dL = (127 - ui8Pan) / 127.0;
+						dR = ui8Pan / 127.0;
+						break;
+					}
 					default : {
 						dL = m_fStdPanTable[ui8Pan];
 						dR = m_fStdPanTable[127-ui8Pan];
@@ -5962,6 +5979,13 @@ namespace ns4 {
 						ui8Pan = uint8_t( std::clamp( i32Pan, 0, 127 ) );
 						dL = m_i16LibultraEqPower[ui8Pan] / 32768.0;
 						dR = m_i16LibultraEqPower[127-ui8Pan] / 32768.0;
+						break;
+					}
+					case NS4_EPT_LINEAR : {
+						double dPan = std::clamp( nNote.liPanInterpolator.Value() - 0x40 + ui8InstPan, 0.0, 127.0 );
+						ui8Pan = uint8_t( std::round( dPan ) );
+						dL = (127.0 - dPan) / 127.0;
+						dR = dPan / 127.0;
 						break;
 					}
 					default : {

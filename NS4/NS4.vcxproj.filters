@@ -1222,5 +1222,8 @@
     <None Include="Src\Games\NS4MarioNoPhotopieFiles.inl">
       <Filter>Header Files\Games</Filter>
     </None>
+    <None Include="Src\Games\NS4FightingForce64Files.inl">
+      <Filter>Header Files\Games</Filter>
+    </None>
   </ItemGroup>
 </Project>
