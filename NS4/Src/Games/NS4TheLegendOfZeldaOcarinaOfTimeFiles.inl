@@ -365,6 +365,7 @@
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002C 00A62D40 Forest Temple.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002C 00A62D40 Forest Temple.mid TrackParseDebug.txt", u8"Forest Temple", 0x0C },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000033 00A62D40 Bolero of Fire.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000033 00A62D40 Bolero of Fire.mid TrackParseDebug.txt", u8"Bolero of Fire", 0x12 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002A 00A62D40 Fire Temple.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002A 00A62D40 Fire Temple.mid TrackParseDebug.txt", u8"Fire Temple", 0x0A },
+{ u8"Legend of Zelda, The - Ocarina of Time (U) (V1.1) 0000002A 00A62810 Fire Temple.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.1) 0000002A 00A62810 Fire Temple.mid TrackParseDebug.txt", u8"Fire Temple (Original)", 0x26 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000058 00A62D40 Ice Cavern.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000058 00A62D40 Ice Cavern.mid TrackParseDebug.txt", u8"Ice Cavern", 0x17,
 	1, {
 		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
