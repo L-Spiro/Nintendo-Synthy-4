@@ -2387,6 +2387,10 @@ namespace ns4 {
 									dR = ui8Pan / 127.0;
 									break;
 								}
+								case NS4_EPT_BALANCE : {
+									PanBalance( ui8Pan, dL, dR );
+									break;
+								}
 								default : {
 									dL = m_fStdPanTable[ui8Pan];
 									dR = m_fStdPanTable[127-ui8Pan];
@@ -2426,6 +2430,12 @@ namespace ns4 {
 									ui8Pan = uint8_t( std::round( dPan ) );
 									dL = (127.0 - dPan) / 127.0;
 									dR = dPan / 127.0;
+									break;
+								}
+								case NS4_EPT_BALANCE : {
+									double dPan = std::clamp( vNotes[J].liPanInterpolator.Value() - 0x40 + vNotes[J].psSoundbankSample->ui8Pan, 0.0, 127.0 );
+									ui8Pan = uint8_t( std::round( dPan ) );
+									PanBalance( dPan, dL, dR );
 									break;
 								}
 								default : {
@@ -5947,6 +5957,10 @@ namespace ns4 {
 						dR = ui8Pan / 127.0;
 						break;
 					}
+					case NS4_EPT_BALANCE : {
+						PanBalance( ui8Pan, dL, dR );
+						break;
+					}
 					default : {
 						dL = m_fStdPanTable[ui8Pan];
 						dR = m_fStdPanTable[127-ui8Pan];
@@ -5986,6 +6000,12 @@ namespace ns4 {
 						ui8Pan = uint8_t( std::round( dPan ) );
 						dL = (127.0 - dPan) / 127.0;
 						dR = dPan / 127.0;
+						break;
+					}
+					case NS4_EPT_BALANCE : {
+						double dPan = std::clamp( nNote.liPanInterpolator.Value() - 0x40 + ui8InstPan, 0.0, 127.0 );
+						ui8Pan = uint8_t( std::round( dPan ) );
+						PanBalance( dPan, dL, dR );
 						break;
 					}
 					default : {

@@ -1718,6 +1718,20 @@ namespace ns4 {
 		}
 
 		/**
+		 * Gets the left and right levels of a balance pan (Paradigm, Indy Racing 2000).  The game converts the MIDI pan to a signed byte
+		 *	(int( (pan / 127 - 0.5) * 255 )) and turns down only the far side, so a centered pan leaves both sides at full level.
+		 *
+		 * \param _dPan The MIDI pan (0-127).
+		 * \param _dL Holds the returned left level.
+		 * \param _dR Holds the returned right level.
+		 */
+		static void						PanBalance( double _dPan, double &_dL, double &_dR ) {
+			int32_t i32Pan = int32_t( (float( _dPan ) / 127.0f - 0.5f) * 255.0f );
+			_dL = i32Pan <= 0 ? 1.0 : 1.0 - i32Pan / 128.0;
+			_dR = i32Pan >= 0 ? 1.0 : 1.0 + i32Pan / 128.0;
+		}
+
+		/**
 		 * Converts from a MIDI value to a linear volume, applying m_dLevelInterpretation.
 		 *
 		 * \param _ui8Volume The MIDI volume level to convert to linear.
