@@ -39,6 +39,11 @@
 //#define NS4_CHANNEL_IDX_DETERMINES_PROGRAM	true
 //#define NS4_CHANNEL_DETERMINES_PROGRAM		true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000001E 00A62D40 Introduction.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000001E 00A62D40 Introduction.mid TrackParseDebug.txt", u8"Title Theme", 0x06,

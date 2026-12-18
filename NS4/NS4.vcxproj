@@ -263,6 +263,7 @@
     <None Include="Src\Games\NS4FightingForce64Files.inl" />
     <None Include="Src\Games\NS4GaspFightersNextreamFiles.inl" />
     <None Include="Src\Games\NS4HyperOlympicsInNagano64Files.inl" />
+    <None Include="Src\Games\NS4IndyRacing2000Files.inl" />
     <None Include="Src\Games\NS4InternationalSuperstarSoccer2000Files.inl" />
     <None Include="Src\Games\NS4MahjongMasterFiles.inl" />
     <None Include="Src\Games\NS4MarioNoPhotopieFiles.inl" />

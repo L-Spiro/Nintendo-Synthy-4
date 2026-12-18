@@ -390,7 +390,7 @@ int oldmain() {
 //#include "Src/Games/NS4Starfox64Files.inl"
 //#include "Src/Games/NS4Starfox64HeadphonesFiles.inl"
 //#include "Src/Games/NS4Starfox64UncompressedFiles.inl"
-#include "Src/Games/NS4TheLegendOfZeldaOcarinaOfTimeFiles.inl"
+//#include "Src/Games/NS4TheLegendOfZeldaOcarinaOfTimeFiles.inl"
 //#include "Src/Games/NS4TheLegendOfZeldaMajorasMaskFiles.inl"
 //#include "Src/Games/NS4TheLegendOfZeldaOcarinaOfTimeLonLonRanchFiles.inl"
 //#include "Src/Games/NS4YoshisStoryFiles.inl"
@@ -515,7 +515,7 @@ int oldmain() {
 //#include "Src/Games/NS4ItoiShigesatoNoBassTsuriNo1Files.inl"
 //#include "Src/Games/NS4TamiyaRacing64ProtoFiles.inl"
 //#include "Src/Games/NS4VirtualProWrestling64Files.inl"
-//#include "Src/Games/NS4IndyRacing2000Files.inl"
+#include "Src/Games/NS4IndyRacing2000Files.inl"
 
 //#include "Src/Games/NS4OnegaiMonstersFiles.inl"
 
