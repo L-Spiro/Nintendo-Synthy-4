@@ -40,6 +40,7 @@
 
 #include <cmath>
 #include <fstream>
+#include <iterator>
 
 
 #define NS4_BULK
@@ -516,6 +517,7 @@ int oldmain() {
 //#include "Src/Games/NS4TamiyaRacing64ProtoFiles.inl"
 //#include "Src/Games/NS4VirtualProWrestling64Files.inl"
 #include "Src/Games/NS4IndyRacing2000Files.inl"
+//#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
 
 //#include "Src/Games/NS4OnegaiMonstersFiles.inl"
 
@@ -649,6 +651,20 @@ int oldmain() {
 				stReps, srReplacements );
 		}
 	}
+	std::vector<std::vector<uint8_t>> vMusyXProjects;
+#ifdef NS4_MUSYX
+	vMusyXProjects.resize( 0xFF );
+	for ( uint32_t B = 0; B < 0xFF; ++B ) {
+		char szBuffer[1024];
+		std::sprintf( szBuffer, reinterpret_cast<const char *>(
+			NS4_ROOT_FOLDER
+			NS4_FOLDER "\\SoundBankExports\\ExtractedSoundbank_%.2X.musyx"), B );
+		std::ifstream ifProject( szBuffer, std::ios::binary );
+		if ( ifProject.is_open() ) {
+			vMusyXProjects[B].assign( std::istreambuf_iterator<char>( ifProject ), std::istreambuf_iterator<char>() );
+		}
+	}
+#endif	// NS4_MUSYX
 
 	size_t stIdx = 0;
 	ns4::CMidiFile mfMidi;
@@ -907,6 +923,18 @@ int oldmain() {
 		ns4::CMidiFile::m_sSettings.ui32SngUpdateHz = 60;
 #endif	// NS4_SNG_UPDATE_HZ
 		ns4::CMidiFile::m_sSettings.pvDriverBanks = &vBanks;
+#ifdef NS4_MUSYX
+		ns4::CMidiFile::m_sSettings.bMusyX = true;
+		ns4::CMidiFile::m_sSettings.pvMusyXProjects = &vMusyXProjects;
+#else
+		ns4::CMidiFile::m_sSettings.bMusyX = false;
+		ns4::CMidiFile::m_sSettings.pvMusyXProjects = nullptr;
+#endif	// NS4_MUSYX
+#ifdef NS4_MUSYX_VOICES
+		ns4::CMidiFile::m_sSettings.ui32MusyXVoices = uint32_t( NS4_MUSYX_VOICES );
+#else
+		ns4::CMidiFile::m_sSettings.ui32MusyXVoices = 16;
+#endif	// NS4_MUSYX_VOICES
 #if defined( NS4_DRIVER_SYNTH_HZ )
 		ns4::CMidiFile::m_sSettings.dDriverSynthHz = double( NS4_DRIVER_SYNTH_HZ );
 #elif defined( NS4_KONAMI_SYNTH_HZ )

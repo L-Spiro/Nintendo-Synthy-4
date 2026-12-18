@@ -121,6 +121,12 @@
     <Filter Include="Source Files\Sng">
       <UniqueIdentifier>{7bde0cf2-747d-4351-98bd-9f646c2e89b9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\MusyX">
+      <UniqueIdentifier>{45bc13fc-2160-44f5-895d-9cd393dcf212}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\MusyX">
+      <UniqueIdentifier>{7e306c75-3dca-490f-8eb1-ace51df4536e}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\Driver">
       <UniqueIdentifier>{540dcd40-c0cd-4335-b02f-b504cfa316f8}</UniqueIdentifier>
     </Filter>
@@ -149,6 +155,9 @@
     </ClCompile>
     <ClCompile Include="Src\Sng\NS4SngDriver.cpp">
       <Filter>Source Files\Sng</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\MusyX\NS4MusyXDriver.cpp">
+      <Filter>Source Files\MusyX</Filter>
     </ClCompile>
     <ClCompile Include="Src\Operator\NS4Operator.cpp">
       <Filter>Source Files\Operator</Filter>
@@ -232,6 +241,9 @@
     </ClInclude>
     <ClInclude Include="Src\Sng\NS4SngDriver.h">
       <Filter>Header Files\Sng</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\MusyX\NS4MusyXDriver.h">
+      <Filter>Header Files\MusyX</Filter>
     </ClInclude>
     <ClInclude Include="Src\Driver\NS4DriverVoiceEvents.h">
       <Filter>Header Files\Driver</Filter>
@@ -1225,7 +1237,7 @@
     <None Include="Src\Games\NS4FightingForce64Files.inl">
       <Filter>Header Files\Games</Filter>
     </None>
-    <None Include="Src\Games\NS4IndyRacing2000Files.inl">
+    <None Include="Src\Games\NS4IndianaJonesAndTheInfernalMachineFiles.inl">
       <Filter>Header Files\Games</Filter>
     </None>
   </ItemGroup>

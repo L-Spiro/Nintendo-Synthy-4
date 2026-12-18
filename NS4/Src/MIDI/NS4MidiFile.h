@@ -4,6 +4,7 @@
 #include "../Fade/NS4Fade.h"
 #include "../Konami/NS4KonamiDriver.h"
 #include "../Sng/NS4SngDriver.h"
+#include "../MusyX/NS4MusyXDriver.h"
 #include "../Envelope/NS4Envelope.h"
 #include "../Operator/NS4LinearInterpolator.h"
 #include "../Sample/NS4Sampler.h"
@@ -488,6 +489,16 @@ namespace ns4 {
 			/** SNG: how many times per second the game runs the libmus player (60 in most games; Quake II runs it 30 times per second). */
 			uint32_t					ui32SngUpdateHz = 60;
 
+			/** MusyX: if true, AddDebug_Standard() recognizes MusyX song "TrackParseDebug" files and the songs are played by the MusyX driver instead of the MIDI renderer.  The project of each sound bank comes from pvMusyXProjects. */
+			bool						bMusyX = false;
+
+			/** MusyX: the contents of each sound bank's ".musyx" project file, indexed by bank number. */
+			const std::vector<std::vector<uint8_t>> *
+										pvMusyXProjects = nullptr;
+
+			/** MusyX: the number of hardware voices the game gives MusyX. */
+			uint32_t					ui32MusyXVoices = 16;
+
 			/** Konami/SNG: all loaded sound banks, indexed by bank number (Konami sequences can change banks).  If nullptr, the bank passed to RenderNotesToStereo() is used. */
 			const std::vector<CSoundBank> *
 										pvDriverBanks = nullptr;
@@ -740,6 +751,13 @@ namespace ns4 {
 		 * \return Returns true if the song is an SNG song.
 		 */
 		bool							IsSng() const { return m_bSng; }
+
+		/**
+		 * Determines if the loaded song is a MusyX song (loaded from a MusyX "TrackParseDebug" file and played by the MusyX driver).
+		 *
+		 * \return Returns true if the song is a MusyX song.
+		 */
+		bool							IsMusyX() const { return m_bMusyX; }
 
 		/**
 		 * Resets the object back to scratch.
@@ -2951,6 +2969,8 @@ namespace ns4 {
 		bool							m_bKonami;
 		/** If true, the tracks come from an SNG "TrackParseDebug" file and are rendered by m_sdSng. */
 		bool							m_bSng;
+		/** If true, the tracks come from a MusyX "TrackParseDebug" file and are rendered by m_mxMusyX. */
+		bool							m_bMusyX;
 		/** If true, NS4_E_MUTE_ALL_TRACKS was applied, so a Konami or SNG song (which is rendered by its driver, not from the tracks) renders silence. */
 		bool							m_bMuteDriverTracks;
 		/** The tracks (MIDI track indices) muted by NS4_E_MUTE_TRACK, NS4_E_MUTE_TAGGED_TRACKS, or NS4_E_MUTE_UNTAGGED_TRACKS, applied when a Konami or SNG song is rendered by its driver. */
@@ -2970,6 +2990,8 @@ namespace ns4 {
 		mutable CKonamiDriver			m_kdKonami;
 		/** The SNG driver holding the loaded song. */
 		mutable CSngDriver				m_sdSng;
+		/** The MusyX driver holding the loaded song. */
+		mutable CMusyXDriver			m_mxMusyX;
 		/** The tuning of each sample of the SNG song's sample bank (libmus detune[], from the sound bank's Key Base and Fine Tune). */
 		std::vector<float>				m_vSngDetune;
 		/** The last Konami/SNG render (the commands each track sent to the synthesizer). */
@@ -3032,6 +3054,16 @@ namespace ns4 {
 		bool							AddDebug_Sng( std::istream &_isStream );
 
 		/**
+		 * Loads a MusyX song "TrackParseDebug" file, plays it with the MusyX driver to find the song's loop, and replaces the MIDI tracks
+		 *	with tracks that hold the timing (1 MIDI tick = 1 sub-frame), loop points, and note bookkeeping, one track per hardware voice.
+		 *	The sound itself is rendered by RenderMusyXVoiceToStereo().
+		 *
+		 * \param _isStream The text stream, positioned at the start of the file.
+		 * \return Returns true if the song was loaded.
+		 */
+		bool							AddDebug_MusyX( std::istream &_isStream );
+
+		/**
 		 * Replaces the MIDI tracks with tracks built from the result of a driver's first play (Konami or SNG): 1 MIDI tick = 1 driver
 		 *	update, the loops become NS4_LOOP_START/NS4_LOOP_END controls, and the started voices become notes (bookkeeping used to find
 		 *	the end of songs that do not loop).
@@ -3061,6 +3093,26 @@ namespace ns4 {
 			double * _pdStartTime ) const;
 
 		/**
+		 * Renders a hardware voice of a MusyX song to stereo audio.  The driver is played for the length of the render and each voice's
+		 *	sub-frames are applied the way MusyX's synthesizer applies them: the levels are ramped linearly over each sub-frame (and set at
+		 *	once on the sub-frame on which a sample starts), the rear (surround) level is mixed into the left channel and out of the right,
+		 *	and a looping sample whose key has been released leaves its loop if it has data after the loop.
+		 *
+		 * \param _aResult The resulting render.
+		 * \param _stTrack The track (hardware voice) to render.
+		 * \param _troOptions The options for rendering the audio.
+		 * \param _sbSoundBank The soundbank to use if m_sSettings.pvDriverBanks is nullptr.
+		 * \param _paWet If not nullptr, the wet "generator" is accumulated into it.  For mono results, only allocate 1 channel.
+		 * \param _pui64TimeOfLastSound If not nullptr, the time of the last sound (in samples) is returned here.
+		 * \param _pdStartTime If not nullptr, the start time of playback.
+		 * \return Returns the rendered audio.
+		 */
+		lwaudio &						RenderMusyXVoiceToStereo( lwaudio &_aResult, size_t _stTrack, const NS4_TRACK_RENDER_OPTIONS &_troOptions, CSoundBank &_sbSoundBank,
+			lwaudio * _paWet,
+			uint64_t * _pui64TimeOfLastSound,
+			double * _pdStartTime ) const;
+
+		/**
 		 * Gets the real time between driver updates.  Konami asks for an update every 5,000 microseconds and libmus (SNG) every 16,666 (at 60 updates per second),
 		 *	which libultra rounds to whole samples at the synthesizer rate (221 at 44,100 Hz), and those samples are played at the
 		 *	hardware's real rate.
@@ -3068,6 +3120,7 @@ namespace ns4 {
 		 * \return Returns the time between driver updates in seconds.
 		 */
 		double							DriverTickSeconds() const {
+			if ( m_bMusyX ) { return CMusyXDriver::SamplesPerTick() / m_sSettings.dDriverGameHz; }
 			uint32_t ui32Samples = m_bSng ? CSngDriver::SamplesPerTick( m_sSettings.dDriverSynthHz, m_sSettings.ui32SngUpdateHz ) : CKonamiDriver::SamplesPerTick( m_sSettings.dDriverSynthHz );
 			return ui32Samples / m_sSettings.dDriverGameHz;
 		}

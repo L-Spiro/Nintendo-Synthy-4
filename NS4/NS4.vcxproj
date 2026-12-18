@@ -179,6 +179,7 @@
     <ClCompile Include="Src\Filter\NS4IrConvolution.cpp" />
     <ClCompile Include="Src\Konami\NS4KonamiDriver.cpp" />
     <ClCompile Include="Src\Sng\NS4SngDriver.cpp" />
+    <ClCompile Include="Src\MusyX\NS4MusyXDriver.cpp" />
     <ClCompile Include="Src\MIDI\NS4MidiFile.cpp" />
     <ClCompile Include="Src\Operator\NS4Operator.cpp" />
     <ClCompile Include="Src\Reverb\NS4Reverb.cpp" />
@@ -203,6 +204,7 @@
     <ClInclude Include="Src\Driver\NS4DriverVoiceEvents.h" />
     <ClInclude Include="Src\Konami\NS4KonamiDriver.h" />
     <ClInclude Include="Src\Sng\NS4SngDriver.h" />
+    <ClInclude Include="Src\MusyX\NS4MusyXDriver.h" />
     <ClInclude Include="Src\MIDI\NS4MidiFile.h" />
     <ClInclude Include="Src\Operator\NS4LinearInterpolator.h" />
     <ClInclude Include="Src\Operator\NS4Operator.h" />
@@ -263,7 +265,7 @@
     <None Include="Src\Games\NS4FightingForce64Files.inl" />
     <None Include="Src\Games\NS4GaspFightersNextreamFiles.inl" />
     <None Include="Src\Games\NS4HyperOlympicsInNagano64Files.inl" />
-    <None Include="Src\Games\NS4IndyRacing2000Files.inl" />
+    <None Include="Src\Games\NS4IndianaJonesAndTheInfernalMachineFiles.inl" />
     <None Include="Src\Games\NS4InternationalSuperstarSoccer2000Files.inl" />
     <None Include="Src\Games\NS4MahjongMasterFiles.inl" />
     <None Include="Src\Games\NS4MarioNoPhotopieFiles.inl" />

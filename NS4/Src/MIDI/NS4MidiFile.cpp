@@ -184,6 +184,7 @@ namespace ns4 {
 		m_bIgnoreLoopsInTimeLine( false ) {
 		m_bKonami = false;
 		m_bSng = false;
+		m_bMusyX = false;
 		m_bMuteDriverTracks = false;
 		m_sMutedDriverTracks.clear();
 		m_sMutedDriverSounds.clear();
@@ -489,6 +490,9 @@ namespace ns4 {
 		}
 		if ( m_sSettings.bSng && CSngDriver::IsSngDebug( fFile ) ) {
 			return AddDebug_Sng( fFile );
+		}
+		if ( m_sSettings.bMusyX && CMusyXDriver::IsMusyXDebug( fFile ) ) {
+			return AddDebug_MusyX( fFile );
 		}
 		if ( m_sSettings.pktKonamiTables ) {
 			// Konami sequences: the file lists every command the driver executes, with its offset and bytes.  The track sections
@@ -1052,6 +1056,7 @@ namespace ns4 {
 		}
 		m_bKonami = true;
 		m_bSng = false;
+		m_bMusyX = false;
 		// The longest a song may take to reach its loop (30 minutes).
 		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
 
@@ -1133,6 +1138,7 @@ namespace ns4 {
 		}
 		m_bKonami = false;
 		m_bSng = true;
+		m_bMusyX = false;
 		// The longest a song may take to reach its loop (30 minutes).
 		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
 
@@ -1174,6 +1180,53 @@ namespace ns4 {
 		m_vDriverRender.clear();
 		m_ui64DriverRenderTicks = 0;
 		BuildDriverTracks( vSngTracks, "SNG" );
+		return true;
+	}
+
+	/**
+	 * Loads a MusyX song "TrackParseDebug" file, plays it with the MusyX driver to find the song's loop, and replaces the MIDI tracks
+	 *	with tracks that hold the timing (1 MIDI tick = 1 sub-frame), loop points, and note bookkeeping, one track per hardware voice.
+	 *	The sound itself is rendered by RenderMusyXVoiceToStereo().
+	 *
+	 * \param _isStream The text stream, positioned at the start of the file.
+	 * \return Returns true if the song was loaded.
+	 */
+	bool CMidiFile::AddDebug_MusyX( std::istream &_isStream ) {
+		CMusyXDriver mxDriver;
+		if ( !mxDriver.LoadDebug( _isStream ) ) {
+			for ( size_t I = 0; I < mxDriver.Warnings().size(); ++I ) {
+				std::printf( "MUSYX: %s\r\n", mxDriver.Warnings()[I].c_str() );
+			}
+			std::printf( "MUSYX: No song data found in the debug file.\r\n" );
+			return false;
+		}
+		if ( !m_sSettings.pvMusyXProjects || m_sSettings.ui32Bank >= m_sSettings.pvMusyXProjects->size() ||
+			!mxDriver.SetProject( (*m_sSettings.pvMusyXProjects)[m_sSettings.ui32Bank] ) ) {
+			std::printf( "MUSYX: No MusyX project (.musyx) for sound bank %.2X.\r\n", m_sSettings.ui32Bank );
+			return false;
+		}
+		mxDriver.SetOutputRate( uint32_t( std::round( m_sSettings.dDriverGameHz ) ) );
+		mxDriver.SetVoices( m_sSettings.ui32MusyXVoices );
+		m_bKonami = false;
+		m_bSng = false;
+		m_bMusyX = true;
+		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
+
+		std::vector<CDriverVoiceEvents::NS4_DRIVER_TRACK> vTracks;
+		bool bPlayed = mxDriver.Play( m_sSettings.ui32Bank, ui64MaxTicks, true, vTracks );
+		for ( size_t I = 0; I < mxDriver.Warnings().size(); ++I ) {
+			std::printf( "MUSYX: %s\r\n", mxDriver.Warnings()[I].c_str() );
+		}
+		if ( !bPlayed ) {
+			m_bMusyX = false;
+			return false;
+		}
+
+		m_ui32DriverBank = m_sSettings.ui32Bank;
+		m_mxMusyX = mxDriver;
+		m_vDriverRender.clear();
+		m_ui64DriverRenderTicks = 0;
+		BuildDriverTracks( vTracks, "MUSYX" );
 		return true;
 	}
 
@@ -1398,11 +1451,11 @@ namespace ns4 {
 				if ( dtTrack.vEvents[J].dvcCmd == CDriverVoiceEvents::NS4_DVC_LOOP_END ) { ui64LoopEnd = dtTrack.vEvents[J].ui64Tick; }
 			}
 			if ( dtTrack.bLoops ) {
-				std::printf( "%s: Track %u (%.8X): loops %.3f-%.3f seconds.\r\n", _pcTag, uint32_t( m_bSng ? I : I + 1 ), dtTrack.ui32Offset,
+				std::printf( "%s: Track %u (%.8X): loops %.3f-%.3f seconds.\r\n", _pcTag, uint32_t( (m_bSng || m_bMusyX) ? I : I + 1 ), dtTrack.ui32Offset,
 					ui64LoopStart / dTicksPerSecond, ui64LoopEnd / dTicksPerSecond );
 			}
 			else if ( dtTrack.bEnded ) {
-				std::printf( "%s: Track %u (%.8X): ends at %.3f seconds.\r\n", _pcTag, uint32_t( m_bSng ? I : I + 1 ), dtTrack.ui32Offset, ui64LastTick / dTicksPerSecond );
+				std::printf( "%s: Track %u (%.8X): ends at %.3f seconds.\r\n", _pcTag, uint32_t( (m_bSng || m_bMusyX) ? I : I + 1 ), dtTrack.ui32Offset, ui64LastTick / dTicksPerSecond );
 			}
 		}
 	}
@@ -1422,6 +1475,7 @@ namespace ns4 {
 
 		m_bKonami = false;
 		m_bSng = false;
+		m_bMusyX = false;
 		m_bMuteDriverTracks = false;
 		m_sMutedDriverTracks.clear();
 		m_sMutedDriverSounds.clear();
@@ -1431,6 +1485,7 @@ namespace ns4 {
 		m_ui32DriverBank = 0;
 		m_kdKonami = CKonamiDriver();
 		m_sdSng = CSngDriver();
+		m_mxMusyX = CMusyXDriver();
 		m_vSngDetune.clear();
 		m_vDriverRender.clear();
 		m_ui64DriverRenderTicks = 0;
@@ -1478,6 +1533,9 @@ namespace ns4 {
 		uint64_t * _pui64TimeOfLastSound,
 		double * _pdStartTime ) const {
 		if ( _stTrack >= m_vTracks.size() ) { return _aResult; }
+		if ( m_bMusyX ) {
+			return RenderMusyXVoiceToStereo( _aResult, _stTrack, _troOptions, _sbSoundBank, _paWet, _pui64TimeOfLastSound, _pdStartTime );
+		}
 		if ( m_bKonami || m_bSng ) {
 			return RenderDriverNotesToStereo( _aResult, _stTrack, _troOptions, _sbSoundBank, _paWet, _pui64TimeOfLastSound, _pdStartTime );
 		}
@@ -2749,6 +2807,207 @@ namespace ns4 {
 			}
 			_aResult[0][I] += dVal * dDry * dL;
 			_aResult[1][I] += dVal * dDry * dR;
+		}
+		return _aResult;
+	}
+
+	/**
+	 * Renders a hardware voice of a MusyX song to stereo audio.  The driver is played for the length of the render and each voice's
+	 *	sub-frames are applied the way MusyX's synthesizer applies them: the levels are ramped linearly over each sub-frame (and set at
+	 *	once on the sub-frame on which a sample starts), the rear (surround) level is mixed into the left channel and out of the right,
+	 *	and a looping sample whose key has been released leaves its loop if it has data after the loop.
+	 *
+	 * \param _aResult The resulting render.
+	 * \param _stTrack The track (hardware voice) to render.
+	 * \param _troOptions The options for rendering the audio.
+	 * \param _sbSoundBank The soundbank to use if m_sSettings.pvDriverBanks is nullptr.
+	 * \param _paWet If not nullptr, the wet "generator" is accumulated into it.  For mono results, only allocate 1 channel.
+	 * \param _pui64TimeOfLastSound If not nullptr, the time of the last sound (in samples) is returned here.
+	 * \param _pdStartTime If not nullptr, the start time of playback.
+	 * \return Returns the rendered audio.
+	 */
+	lwaudio & CMidiFile::RenderMusyXVoiceToStereo( lwaudio &_aResult, size_t _stTrack, const NS4_TRACK_RENDER_OPTIONS &_troOptions, CSoundBank &_sbSoundBank,
+		lwaudio * _paWet,
+		uint64_t * _pui64TimeOfLastSound,
+		double * _pdStartTime ) const {
+		if ( _pdStartTime ) { (*_pdStartTime) = 0.0; }
+		if ( _aResult.size() < 2 || !_troOptions.uiSampleRate ) { return _aResult; }
+		const double dGameHz = m_sSettings.dDriverGameHz;
+		const double dOutHz = double( _troOptions.uiSampleRate );
+		const double dTickToSamples = DriverTickSeconds() * dOutHz;
+		const uint64_t ui64MaxSamples = min( uint64_t( _troOptions.uiMaxSamples ), uint64_t( _aResult[0].size() ) );
+
+		uint64_t ui64Ticks = uint64_t( std::ceil( double( _troOptions.uiMaxSamples ) / dTickToSamples ) ) + 2;
+		if ( ui64Ticks != m_ui64DriverRenderTicks ) {
+			m_mxMusyX.Play( m_ui32DriverBank, ui64Ticks, false, m_vDriverRender );
+			m_ui64DriverRenderTicks = ui64Ticks;
+		}
+		if ( _stTrack >= m_vDriverRender.size() || m_bMuteDriverTracks ) { return _aResult; }
+		if ( m_sMutedDriverTracks.find( _stTrack ) != m_sMutedDriverTracks.end() ) { return _aResult; }
+		const std::vector<CDriverVoiceEvents::NS4_DRIVER_VOICE_EVENT> &vEvents = m_vDriverRender[_stTrack].vEvents;
+		const CWavLib::NS4_SAMPLER &sSampler = CWavLib::m_vSamplers[ns4::CWavLib::m_sfStandardSampleFunc];
+
+		std::map<uint32_t, const CSoundBank::NS4_SAMPLE *> mSamples;
+		auto FindSample = [&]( uint32_t _ui32Bank, uint32_t _ui32Sound ) -> const CSoundBank::NS4_SAMPLE * {
+			uint32_t ui32Key = (_ui32Bank << 16) | _ui32Sound;
+			auto aFound = mSamples.find( ui32Key );
+			if ( aFound != mSamples.end() ) { return aFound->second; }
+			const CSoundBank * psbBank = &_sbSoundBank;
+			if ( m_sSettings.pvDriverBanks && _ui32Bank < m_sSettings.pvDriverBanks->size() ) {
+				psbBank = &(*m_sSettings.pvDriverBanks)[_ui32Bank];
+			}
+			std::vector<const CSoundBank::NS4_SAMPLE *> vFound = psbBank->GatherSamples( _ui32Bank, _ui32Sound, 0x3C, 0x7F );
+			const CSoundBank::NS4_SAMPLE * psRet = nullptr;
+			for ( size_t I = 0; I < vFound.size() && !psRet; ++I ) {
+				if ( vFound[I]->sSample.Hz() && vFound[I]->sSample.GetOriginalTotalSamples() ) { psRet = vFound[I]; }
+			}
+			if ( !psRet ) {
+				std::printf( "MUSYX: Track %u: no sample for bank %.2X sound %.2X.\r\n", uint32_t( _stTrack ), _ui32Bank, _ui32Sound );
+			}
+			mSamples[ui32Key] = psRet;
+			return psRet;
+		};
+
+		const CSoundBank::NS4_SAMPLE * psSample = nullptr;
+		const CMusyXDriver::NS4_MX_SAMPLE * pmsInfo = nullptr;
+		const lwsample * plsData = nullptr;
+		int64_t i64DataSize = 0;
+		double dScale = 1.0;
+		int64_t i64LoopStart = 0, i64LoopLen = 0;
+		bool bPlaying = false;
+		bool bReleased = false;
+		double dPos = 0.0;
+		double dRatio = 1.0;
+		double dCur[4] = { 0.0, 0.0, 0.0, 0.0 };
+		double dStep[4] = { 0.0, 0.0, 0.0, 0.0 };
+		double dTarget[4] = { 0.0, 0.0, 0.0, 0.0 };
+		double dRampLeft = 0.0;
+		auto Looping = [&]() {
+			return pmsInfo && i64LoopLen && (!bReleased || !pmsInfo->ui32Tail);
+		};
+		auto DataAt = [&]( int64_t _i64Idx, bool _bLoop ) -> double {
+			if ( _bLoop && _i64Idx >= i64LoopStart + i64LoopLen ) { _i64Idx = i64LoopStart + ((_i64Idx - i64LoopStart) % i64LoopLen); }
+			if ( _i64Idx < 0 || _i64Idx >= i64DataSize ) { return 0.0; }
+			return double( plsData[_i64Idx] );
+		};
+
+		size_t stEvent = 0;
+		for ( uint64_t I = 0; I < ui64MaxSamples; ++I ) {
+			while ( stEvent < vEvents.size() && uint64_t( std::llround( vEvents[stEvent].ui64Tick * dTickToSamples ) ) <= I ) {
+				const CDriverVoiceEvents::NS4_DRIVER_VOICE_EVENT &dveEvent = vEvents[stEvent++];
+				switch ( dveEvent.dvcCmd ) {
+					case CDriverVoiceEvents::NS4_DVC_START : {
+						uint32_t ui32Sound = dveEvent.ui32Parm0 & 0xFFFF;
+						psSample = FindSample( dveEvent.ui32Parm0 >> 16, ui32Sound );
+						pmsInfo = m_mxMusyX.Sample( ui32Sound );
+						plsData = nullptr;
+						i64DataSize = 0;
+						if ( psSample && pmsInfo && (m_sSettings.i32SampleExclusive == -1 || uint32_t( m_sSettings.i32SampleExclusive ) == ui32Sound) &&
+							m_sMutedDriverSounds.find( ui32Sound ) == m_sMutedDriverSounds.end() ) {
+							const CSample::NS4_UPSAMPLED &uUp = psSample->sSample.GetOversampled();
+							double dHz = double( psSample->sSample.Hz() );
+							if ( uUp.ui32Hz && uUp.tSamples.size() ) {
+								plsData = uUp.tSamples.data();
+								i64DataSize = int64_t( uUp.tSamples.size() );
+								dHz *= psSample->sSample.OversampleScale();
+							}
+							else {
+								plsData = psSample->sSample.GetOriginalSampleBuffer();
+								i64DataSize = int64_t( psSample->sSample.GetOriginalTotalSamples() );
+							}
+							dScale = pmsInfo->ui32Rate ? dHz / double( pmsInfo->ui32Rate ) : 1.0;
+							i64LoopStart = int64_t( std::llround( pmsInfo->ui32LoopStart * dScale ) );
+							i64LoopLen = int64_t( std::llround( pmsInfo->ui32LoopLength * dScale ) );
+						}
+						dPos = double( dveEvent.fRatio );
+						bPlaying = true;
+						bReleased = false;
+						break;
+					}
+					case CDriverVoiceEvents::NS4_DVC_STOP : {
+						bPlaying = false;
+						break;
+					}
+					case CDriverVoiceEvents::NS4_DVC_PITCH : {
+						dRatio = dveEvent.fRatio;
+						break;
+					}
+					case CDriverVoiceEvents::NS4_DVC_MX_RELEASE : {
+						bReleased = true;
+						break;
+					}
+					case CDriverVoiceEvents::NS4_DVC_MX_LEVELS : {
+						dTarget[0] = double( int16_t( dveEvent.ui32Parm0 & 0xFFFF ) );
+						dTarget[1] = double( int16_t( dveEvent.ui32Parm0 >> 16 ) );
+						dTarget[2] = double( int16_t( dveEvent.ui32Parm1 & 0xFFFF ) );
+						dTarget[3] = double( int16_t( dveEvent.ui32Parm1 >> 16 ) );
+						if ( dveEvent.fRatio == 0.0f || dTickToSamples < 1.0 ) {
+							for ( size_t J = 0; J < 4; ++J ) {
+								dCur[J] = dTarget[J];
+								dStep[J] = 0.0;
+							}
+							dRampLeft = 0.0;
+						}
+						else {
+							for ( size_t J = 0; J < 4; ++J ) { dStep[J] = (dTarget[J] - dCur[J]) / dTickToSamples; }
+							dRampLeft = dTickToSamples;
+						}
+						break;
+					}
+					default : {}
+				}
+			}
+
+			if ( !bPlaying ) { continue; }
+			double dVal = 0.0;
+			if ( plsData && i64DataSize ) {
+				bool bLoop = Looping() && dPos <= double( pmsInfo->ui32LoopStart + pmsInfo->ui32LoopLength );
+				double dWav = dPos * dScale;
+				int64_t i64Idx = int64_t( std::floor( dWav ) );
+				double dSamples[NS4_MAX_SAMPLE_GATHER];
+				for ( size_t J = 0; J < sSampler.uiSamples; ++J ) {
+					dSamples[J] = DataAt( i64Idx + sSampler.iSampleOffsets[J], bLoop );
+				}
+				dVal = sSampler.pfSampler( dSamples, dWav - std::floor( dWav ) );
+				dPos += dRatio * dGameHz / dOutHz;
+				if ( bLoop ) {
+					double dEnd = double( pmsInfo->ui32LoopStart ) + double( pmsInfo->ui32LoopLength );
+					if ( dPos >= dEnd ) { dPos = double( pmsInfo->ui32LoopStart ) + std::fmod( dPos - double( pmsInfo->ui32LoopStart ), double( pmsInfo->ui32LoopLength ) ); }
+				}
+			}
+			double dL = (dCur[0] + dCur[2]) / 32767.0;
+			double dR = (dCur[1] - dCur[2]) / 32767.0;
+			double dWet = m_sSettings.bIgnoreReverb ? 0.0 : dCur[3] / 32767.0;
+			if ( dRampLeft > 0.0 ) {
+				dRampLeft -= 1.0;
+				if ( dRampLeft <= 0.0 ) {
+					for ( size_t J = 0; J < 4; ++J ) { dCur[J] = dTarget[J]; }
+				}
+				else {
+					for ( size_t J = 0; J < 4; ++J ) { dCur[J] += dStep[J]; }
+				}
+			}
+			if ( !dVal ) { continue; }
+			if ( _pui64TimeOfLastSound && (dL || dR) ) {
+				(*_pui64TimeOfLastSound) = max( (*_pui64TimeOfLastSound), I );
+			}
+			if ( _paWet && dWet && _paWet->size() ) {
+				for ( size_t J = 0; J < _paWet->size(); ++J ) {
+					if ( (*_paWet)[J].size() <= I ) {
+						(*_paWet)[J].resize( _troOptions.uiMaxSamples );
+					}
+				}
+				for ( size_t J = 0; J < _paWet->size(); ++J ) {
+					(*_paWet)[J][I] += dVal * dWet;
+				}
+				if ( m_sSettings.bClampReverb ) {
+					for ( size_t J = 0; J < _paWet->size(); ++J ) {
+						(*_paWet)[J][I] = std::clamp( (*_paWet)[J][I], -1.0, 1.0 );
+					}
+				}
+			}
+			_aResult[0][I] += dVal * dL;
+			_aResult[1][I] += dVal * dR;
 		}
 		return _aResult;
 	}

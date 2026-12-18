@@ -18,7 +18,7 @@ namespace ns4 {
 		// == Enumerations.
 		/** Commands sent to the synthesizer. */
 		enum NS4_DRIVER_VOICE_CMDS : uint8_t {
-			NS4_DVC_START,		/**< alSynStartVoice().  ui32Parm0 = (bank << 16) | sound.  ui32Parm1 = (note << 8) | velocity (informational). */
+			NS4_DVC_START,		/**< alSynStartVoice().  ui32Parm0 = (bank << 16) | sound.  ui32Parm1 = (note << 8) | velocity (informational).  MusyX: fRatio = the start offset in samples. */
 			NS4_DVC_STOP,		/**< alSynStopVoice(). */
 			NS4_DVC_PITCH,		/**< alSynSetPitch().  fRatio = playback ratio (see NS4_DRIVER_PITCH_MODES for what 1.0 means). */
 			NS4_DVC_VOLUME,		/**< alSynSetVol().  ui32Parm0 = volume (0-0x7FFF), ui32Parm1 = ramp time in microseconds. */
@@ -26,6 +26,8 @@ namespace ns4 {
 			NS4_DVC_FXMIX,		/**< alSynSetFXMix().  ui32Parm0 = effect mix (0-127). */
 			NS4_DVC_LOOP_START,	/**< The track's loop starts here. */
 			NS4_DVC_LOOP_END,	/**< The track's loop ends here (the track jumps back to NS4_DVC_LOOP_START). */
+			NS4_DVC_MX_LEVELS,	/**< MusyX: the levels the voice ramps to over the tick.  ui32Parm0 = left | (right << 16), ui32Parm1 = rear | (reverb << 16) (signed 16-bit, 32,767 = 1.0).  fRatio = 0.0 if the levels are set at once instead of ramped. */
+			NS4_DVC_MX_RELEASE,	/**< MusyX: the voice's key is released (a looping sample with data after its loop leaves the loop and plays to its end). */
 		};
 
 		/** What a pitch ratio of 1.0 means. */
