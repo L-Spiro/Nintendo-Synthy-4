@@ -8,6 +8,26 @@
 
 namespace ns4 {
 
+	/** The hardware resampler's 4-tap filters, one per 64th of a sample (Q15, the RSP audio microcode's table, ROM 0x48320 in Indiana Jones and the Infernal Machine). */
+	static const int16_t g_i16MxResample[256] = {
+		3129, 26285, 3398, -33, 2873, 26262, 3679, -40, 2628, 26217, 3971, -48, 2394, 26150, 4276, -56,
+		2173, 26061, 4592, -65, 1963, 25950, 4920, -74, 1764, 25817, 5260, -84, 1576, 25663, 5611, -95,
+		1399, 25487, 5974, -106, 1233, 25291, 6347, -118, 1077, 25075, 6732, -130, 932, 24838, 7127, -143,
+		796, 24583, 7532, -156, 671, 24309, 7947, -170, 554, 24016, 8371, -184, 446, 23706, 8804, -198,
+		347, 23379, 9246, -212, 257, 23036, 9696, -226, 174, 22678, 10153, -240, 99, 22304, 10618, -254,
+		31, 21917, 11088, -268, -30, 21517, 11564, -280, -84, 21104, 12045, -293, -132, 20679, 12531, -304,
+		-173, 20244, 13020, -314, -210, 19799, 13512, -323, -241, 19345, 14006, -330, -267, 18882, 14501, -336,
+		-289, 18413, 14997, -340, -306, 17937, 15493, -341, -320, 17456, 15988, -340, -330, 16970, 16480, -337,
+		-337, 16480, 16970, -330, -340, 15988, 17456, -320, -341, 15493, 17937, -306, -340, 14997, 18413, -289,
+		-336, 14501, 18882, -267, -330, 14006, 19345, -241, -323, 13512, 19799, -210, -314, 13020, 20244, -173,
+		-304, 12531, 20679, -132, -293, 12045, 21104, -84, -280, 11564, 21517, -30, -268, 11088, 21917, 31,
+		-254, 10618, 22304, 99, -240, 10153, 22678, 174, -226, 9696, 23036, 257, -212, 9246, 23379, 347,
+		-198, 8804, 23706, 446, -184, 8371, 24016, 554, -170, 7947, 24309, 671, -156, 7532, 24583, 796,
+		-143, 7127, 24838, 932, -130, 6732, 25075, 1077, -118, 6347, 25291, 1233, -106, 5974, 25487, 1399,
+		-95, 5611, 25663, 1576, -84, 5260, 25817, 1764, -74, 4920, 25950, 1963, -65, 4592, 26061, 2173,
+		-56, 4276, 26150, 2394, -48, 3971, 26217, 2628, -40, 3679, 26262, 2873, -33, 3398, 26285, 3129
+	};
+
 	/** The pitch table for notes above the root key (float bits, MusyX's table). */
 	static const uint32_t g_ui32MxPitchUp[128] = {
 		0x3F800000, 0x3F879C80, 0x3F8FACD8, 0x3F9837F0, 0x3FA14518, 0x3FAADC08, 0x3FB504F8, 0x3FBFC888, 0x3FCB2FF8, 0x3FD74500, 0x3FE411F8,
@@ -334,6 +354,19 @@ namespace ns4 {
 	 * \return Returns the value (0 past the end).
 	 */
 	uint16_t CMusyXDriver::SongU16( uint32_t _ui32Off ) const { return MxU16( m_vSong, _ui32Off ); }
+
+	/**
+	 * Resamples the way the hardware does: a 4-tap filter picked by the top 6 bits of the fraction.
+	 *
+	 * \param _pdSamples The samples before, at, and the 2 after the position.
+	 * \param _dFrac The fraction between the sample at the position and the next.
+	 * \return Returns the resampled value.
+	 */
+	double CMusyXDriver::Resample( const double * _pdSamples, double _dFrac ) {
+		int32_t i32Phase = std::clamp( int32_t( _dFrac * 64.0 ), 0, 63 );
+		const int16_t * pi16Taps = &g_i16MxResample[i32Phase*4];
+		return (_pdSamples[0] * pi16Taps[0] + _pdSamples[1] * pi16Taps[1] + _pdSamples[2] * pi16Taps[2] + _pdSamples[3] * pi16Taps[3]) * (1.0 / 32768.0);
+	}
 
 	/**
 	 * Gets a level from the volume table.
@@ -2218,14 +2251,14 @@ namespace ns4 {
 			float fFront = fVol * PanTable( ui32FrontSpan );
 			float fL, fR;
 			if ( uint32_t( i32Pan ) == 0x800000 ) {
-				fR = fFront * MxFloat( 0x3F3538EF ) * 32767.0f;
-				fL = fFront * -MxFloat( 0x3F3538EF ) * 32767.0f;
+				fL = fFront * MxFloat( 0x3F3538EF ) * 32767.0f;
+				fR = fFront * -MxFloat( 0x3F3538EF ) * 32767.0f;
 			}
 			else {
-				fR = fFront * PanTable( uint32_t( i32Pan ) ) * 32767.0f;
-				uint32_t ui32PanL = 0x800000 - uint32_t( i32Pan );
-				if ( ui32PanL > 0x7FFFFF ) { ui32PanL = 0x7F0000; }
-				fL = fFront * PanTable( ui32PanL ) * 32767.0f;
+				fL = fFront * PanTable( uint32_t( i32Pan ) ) * 32767.0f;
+				uint32_t ui32PanR = 0x800000 - uint32_t( i32Pan );
+				if ( ui32PanR > 0x7FFFFF ) { ui32PanR = 0x7F0000; }
+				fR = fFront * PanTable( ui32PanR ) * 32767.0f;
 			}
 			uint32_t ui32RevC = uint32_t( i32Rev ) > 0x7F0000 ? 0x7F0000 : uint32_t( i32Rev );
 			float fRev = VolTable( ui32RevC ) * MxFloat( 0x3F3538EF ) * 32767.0f;

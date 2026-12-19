@@ -2814,8 +2814,9 @@ namespace ns4 {
 	/**
 	 * Renders a hardware voice of a MusyX song to stereo audio.  The driver is played for the length of the render and each voice's
 	 *	sub-frames are applied the way MusyX's synthesizer applies them: the levels are ramped linearly over each sub-frame (and set at
-	 *	once on the sub-frame on which a sample starts), the rear (surround) level is mixed into the left channel and out of the right,
-	 *	and a looping sample whose key has been released leaves its loop if it has data after the loop.
+	 *	once on the sub-frame on which a sample starts), the rear (surround) level is mixed into the right channel and out of the left,
+	 *	a looping sample whose key has been released leaves its loop if it has data after the loop, and (if m_sSettings.bMusyXHwResampler is true)
+	 *	samples are resampled with the hardware's 4-tap filters.
 	 *
 	 * \param _aResult The resulting render.
 	 * \param _stTrack The track (hardware voice) to render.
@@ -2906,7 +2907,7 @@ namespace ns4 {
 							m_sMutedDriverSounds.find( ui32Sound ) == m_sMutedDriverSounds.end() ) {
 							const CSample::NS4_UPSAMPLED &uUp = psSample->sSample.GetOversampled();
 							double dHz = double( psSample->sSample.Hz() );
-							if ( uUp.ui32Hz && uUp.tSamples.size() ) {
+							if ( !m_sSettings.bMusyXHwResampler && uUp.ui32Hz && uUp.tSamples.size() ) {
 								plsData = uUp.tSamples.data();
 								i64DataSize = int64_t( uUp.tSamples.size() );
 								dHz *= psSample->sSample.OversampleScale();
@@ -2965,18 +2966,26 @@ namespace ns4 {
 				double dWav = dPos * dScale;
 				int64_t i64Idx = int64_t( std::floor( dWav ) );
 				double dSamples[NS4_MAX_SAMPLE_GATHER];
-				for ( size_t J = 0; J < sSampler.uiSamples; ++J ) {
-					dSamples[J] = DataAt( i64Idx + sSampler.iSampleOffsets[J], bLoop );
+				if ( m_sSettings.bMusyXHwResampler ) {
+					for ( int64_t J = 0; J < 4; ++J ) {
+						dSamples[J] = DataAt( i64Idx + J - 1, bLoop );
+					}
+					dVal = CMusyXDriver::Resample( dSamples, dWav - std::floor( dWav ) );
 				}
-				dVal = sSampler.pfSampler( dSamples, dWav - std::floor( dWav ) );
+				else {
+					for ( size_t J = 0; J < sSampler.uiSamples; ++J ) {
+						dSamples[J] = DataAt( i64Idx + sSampler.iSampleOffsets[J], bLoop );
+					}
+					dVal = sSampler.pfSampler( dSamples, dWav - std::floor( dWav ) );
+				}
 				dPos += dRatio * dGameHz / dOutHz;
 				if ( bLoop ) {
 					double dEnd = double( pmsInfo->ui32LoopStart ) + double( pmsInfo->ui32LoopLength );
 					if ( dPos >= dEnd ) { dPos = double( pmsInfo->ui32LoopStart ) + std::fmod( dPos - double( pmsInfo->ui32LoopStart ), double( pmsInfo->ui32LoopLength ) ); }
 				}
 			}
-			double dL = (dCur[0] + dCur[2]) / 32767.0;
-			double dR = (dCur[1] - dCur[2]) / 32767.0;
+			double dL = (dCur[0] - dCur[2]) / 32767.0;
+			double dR = (dCur[1] + dCur[2]) / 32767.0;
 			double dWet = m_sSettings.bIgnoreReverb ? 0.0 : dCur[3] / 32767.0;
 			if ( dRampLeft > 0.0 ) {
 				dRampLeft -= 1.0;

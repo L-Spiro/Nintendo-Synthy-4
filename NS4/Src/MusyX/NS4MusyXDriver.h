@@ -143,6 +143,15 @@ namespace ns4 {
 		 */
 		static constexpr uint32_t								SamplesPerTick() { return NS4_MX_SUBFRAME; }
 
+		/**
+		 * Resamples the way the hardware does: a 4-tap filter picked by the top 6 bits of the fraction.
+		 *
+		 * \param _pdSamples The samples before, at, and the 2 after the position.
+		 * \param _dFrac The fraction between the sample at the position and the next.
+		 * \return Returns the resampled value.
+		 */
+		static double											Resample( const double * _pdSamples, double _dFrac );
+
 
 		// == Members.
 		/** Samples per sub-frame. */

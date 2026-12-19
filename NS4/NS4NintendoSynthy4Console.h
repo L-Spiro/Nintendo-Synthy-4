@@ -516,8 +516,8 @@ int oldmain() {
 //#include "Src/Games/NS4ItoiShigesatoNoBassTsuriNo1Files.inl"
 //#include "Src/Games/NS4TamiyaRacing64ProtoFiles.inl"
 //#include "Src/Games/NS4VirtualProWrestling64Files.inl"
-#include "Src/Games/NS4IndyRacing2000Files.inl"
-//#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
+//#include "Src/Games/NS4IndyRacing2000Files.inl"
+#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
 
 //#include "Src/Games/NS4OnegaiMonstersFiles.inl"
 
@@ -935,6 +935,11 @@ int oldmain() {
 #else
 		ns4::CMidiFile::m_sSettings.ui32MusyXVoices = 16;
 #endif	// NS4_MUSYX_VOICES
+#ifdef NS4_MUSYX_HW_RESAMPLER
+		ns4::CMidiFile::m_sSettings.bMusyXHwResampler = NS4_MUSYX_HW_RESAMPLER;
+#else
+		ns4::CMidiFile::m_sSettings.bMusyXHwResampler = true;
+#endif	// NS4_MUSYX_HW_RESAMPLER
 #if defined( NS4_DRIVER_SYNTH_HZ )
 		ns4::CMidiFile::m_sSettings.dDriverSynthHz = double( NS4_DRIVER_SYNTH_HZ );
 #elif defined( NS4_KONAMI_SYNTH_HZ )

@@ -499,6 +499,9 @@ namespace ns4 {
 			/** MusyX: the number of hardware voices the game gives MusyX. */
 			uint32_t					ui32MusyXVoices = 16;
 
+			/** MusyX: if true, samples are resampled with the hardware's 4-tap filters (from the original sample data) instead of the standard sampler, which keeps the high-frequency roll-off the hardware has. */
+			bool						bMusyXHwResampler = true;
+
 			/** Konami/SNG: all loaded sound banks, indexed by bank number (Konami sequences can change banks).  If nullptr, the bank passed to RenderNotesToStereo() is used. */
 			const std::vector<CSoundBank> *
 										pvDriverBanks = nullptr;
