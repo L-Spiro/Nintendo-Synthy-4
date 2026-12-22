@@ -21,6 +21,11 @@
 //#define NS4_PERC_CHANNEL					9
 //#define NS4_SND_BNK_FORCE_SAMPLE_RATE		22050
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 { u8"Gauntlet Legends (U) 00000000 00390390 mount1.song.mid", u8"Gauntlet Legends (U) 00000000 00390390 mount1.song.mid TrackParseDebug.txt", u8"00000000 00390390 mount1.song", 0 },
 { u8"Gauntlet Legends (U) 00000001 00390CE0 mount2.song.mid", u8"Gauntlet Legends (U) 00000001 00390CE0 mount2.song.mid TrackParseDebug.txt", u8"00000001 00390CE0 mount2.song", 0 },
 { u8"Gauntlet Legends (U) 00000002 003911F0 mount3.song.mid", u8"Gauntlet Legends (U) 00000002 003911F0 mount3.song.mid TrackParseDebug.txt", u8"00000002 003911F0 mount3.song", 0 },

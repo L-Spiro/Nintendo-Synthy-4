@@ -19,6 +19,11 @@
 //#define NS4_SAMPLE_EXCLUSIVE				0x42
 //#define NS4_IGNORE_REVERB					true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 { u8"Snowboard Kids (U) 00000000 00541D50.mid", u8"Snowboard Kids (U) 00000000 00541D50.mid TrackParseDebug.txt", u8"00541D50", 0 },
 { u8"Snowboard Kids (U) 00000001 005457B0.mid", u8"Snowboard Kids (U) 00000001 005457B0.mid TrackParseDebug.txt", u8"005457B0", 0 },

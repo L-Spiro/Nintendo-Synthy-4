@@ -19,6 +19,11 @@
 //#define NS4_SAMPLE_EXCLUSIVE				0x42
 //#define NS4_IGNORE_REVERB					true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 
 { u8"Pokemon Stadium (U) (V1.0) 00000000 016ADA80.mid", u8"Pokemon Stadium (U) (V1.0) 00000000 016ADA80.mid TrackParseDebug.txt", u8"00000000 016ADA80", 0 },

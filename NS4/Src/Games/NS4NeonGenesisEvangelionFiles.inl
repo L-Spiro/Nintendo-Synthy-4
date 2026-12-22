@@ -30,6 +30,11 @@
 //{ u8"pitchtest2.mid", u8"pitchtest2.mid TrackParseDebug.txt", u8"pitchtest2", 2 },
 //{ u8"test2.mid", u8"test2.mid TrackParseDebug.txt", u8"test2", 2 },
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 
 { u8"Neon Genesis Evangelion (J) 00000004 01BEB9C0.mid", u8"Neon Genesis Evangelion (J) 00000004 01BEB9C0.mid TrackParseDebug.txt", u8"A Cruel Angel’s Thesis", 2,

@@ -550,6 +550,9 @@ namespace ns4 {
 		/** Taps of libultra's AL_FX_BIGROOM (also libmus' default effect), simulated exactly. */
 		static NS4_REVERB_TAP					m_rtLibultraBigRoom0[];
 
+		/** Taps of libultra's AL_FX_SMALLROOM, simulated exactly. */
+		static NS4_REVERB_TAP					m_rtLibultraSmallRoom0[];
+
 		/** Delay line for Mario Golf (libmus' Echo: 1 section, output 7160, feedback 12000, gain 32767). */
 		static NS4_REVERB_DELAY_LINE			m_rdlMarioGolf0[];
 

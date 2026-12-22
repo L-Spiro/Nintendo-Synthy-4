@@ -21,6 +21,11 @@
 //#define NS4_SAMPLE_EXCLUSIVE				0x42
 //#define NS4_IGNORE_REVERB					true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 { u8"Dr. Mario 64 (U) 0000000C 00189D40.mid", u8"Dr. Mario 64 (U) 0000000C 00189D40.mid TrackParseDebug.txt", u8"Title", 0 },
 { u8"Dr. Mario 64 (U) 00000004 0017B790.mid", u8"Dr. Mario 64 (U) 00000004 0017B790.mid TrackParseDebug.txt", u8"Select a Mode", 0 },

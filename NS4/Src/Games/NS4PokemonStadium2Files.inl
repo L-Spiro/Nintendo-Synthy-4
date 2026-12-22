@@ -37,6 +37,11 @@
 //#define NS4_CHANNEL_IDX_DETERMINES_PROGRAM	true
 //#define NS4_CHANNEL_DETERMINES_PROGRAM		true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 //{ u8"Pokemon Stadium 2 (U) 00000000 00087020.mid", u8"Pokemon Stadium 2 (U) 00000000 00087020.mid TrackParseDebug.txt", u8"00000000 00087020", 0x00 },
 //{ u8"Pokemon Stadium 2 (U) 00000001 00087020.mid", u8"Pokemon Stadium 2 (U) 00000001 00087020.mid TrackParseDebug.txt", u8"00000001 00087020", 0x02 },

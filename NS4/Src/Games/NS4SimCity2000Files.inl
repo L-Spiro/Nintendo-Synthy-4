@@ -13,6 +13,11 @@
 //#define NS4_WET_FILTER_ORDER				NS4_FILTER_DB_TO_ORDER( 6 )
 #define NS4_ENV_MULTIPLIER					(1.0)
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 
 { u8"Sim City 2000 (J) 00000000 009EB814.mid", u8"Sim City 2000 (J) 00000000 009EB814.mid TrackParseDebug.txt", u8"Dawn of City", 0 },

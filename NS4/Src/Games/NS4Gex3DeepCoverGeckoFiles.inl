@@ -26,6 +26,11 @@
 //#define NS4_SAMPLE_EXCLUSIVE				0x42
 //#define NS4_IGNORE_REVERB					true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 { u8"Gex 3 - Deep Cover Gecko (U) 00000008 00D3D080.mid", u8"Gex 3 - Deep Cover Gecko (U) 00000008 00D3D080.mid TrackParseDebug.txt", u8"Title Screen Theme", 0 },
 { u8"Gex 3 - Deep Cover Gecko (U) 00000004 00D34F30.mid", u8"Gex 3 - Deep Cover Gecko (U) 00000004 00D34F30.mid TrackParseDebug.txt", u8"Mission Control Theme", 0 },

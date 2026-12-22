@@ -11,6 +11,11 @@
 #define NS4_OUT_DIRECTORY_NUMBERS			NS4_OUT_DIRECTORY u8"Numbered\\"
 #define NS4_REL_MULTIPLIER					(10.0)
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 
 { u8"Last Legion UX (J) 00000000 00BA844C.mid", u8"Last Legion UX (J) 00000000 00BA844C.mid TrackParseDebug.txt", u8"Track 1", 0 },

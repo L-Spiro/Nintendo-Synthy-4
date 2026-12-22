@@ -28,6 +28,11 @@
 //#define NS4_SND_BNK_FORCE_PERC_SAMPLE_RATE	22050
 //#define NS4_ENV_MULTIPLIER					(2.0)
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 { u8"Disney's Donald Duck - Goin' Quackers (U) 00000000 001E7214.mid", u8"", u8"Dangerous Cliff", 0,
 	2, {
 		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_LOOP_START_BY_FINDING_CONTROL, uint32_t( -1 ), 102 },

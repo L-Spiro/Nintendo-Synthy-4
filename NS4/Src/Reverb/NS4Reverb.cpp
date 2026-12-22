@@ -1392,6 +1392,12 @@ namespace ns4 {
 #include "Taps/NS4ReverbLibultraBigRoom0.inl"
 	};
 
+	/** Taps of libultra's AL_FX_SMALLROOM, simulated exactly from alFxPull() for an impulse (3 sections, length 4000:
+	 *	0/2160 9830/-9830, 760/1520 3276/-3276 gain 0x3FFF, 0/2400 5000 low-pass 0x5000).  Taps below 0.00001 are dropped. */
+	NS4_REVERB_TAP CReverb::m_rtLibultraSmallRoom0[] = {
+#include "Taps/NS4ReverbLibultraSmallRoom0.inl"
+	};
+
 	/** Delay line for Mario Golf.  The game selects libmus' Echo effect at start-up (1 section: input 0, output 7160, feedback coefficient 12000,
 	 *	feed-forward coefficient 0, gain 32767). */
 	NS4_REVERB_DELAY_LINE CReverb::m_rdlMarioGolf0[] = {
@@ -3062,6 +3068,14 @@ namespace ns4 {
 			NS4_NO_LPF,																// dLpfFactor
 			NS4_DELAY( m_rdlDeadlyArts0, (double( 0x7FFF ) / double( 0x7FFF )) ),	// dDelayVol
 		},	// 185
+		// libultra's AL_FX_SMALLROOM.
+		{
+			NS4_TAPS( m_rtLibultraSmallRoom0 ),
+			NS4_SQRT_0_5,															// dTapVol
+			0,																		// i64TapOffset
+			NS4_NO_FADE,
+			NS4_NO_LPF,
+		},	// 186
 	};
 
 

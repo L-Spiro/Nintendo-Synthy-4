@@ -21,6 +21,11 @@
 #define NS4_WET_FILTER_FREQ					0.0//(NS4_ORIG_HZ / 2.0)
 //#define NS4_ENV_MULTIPLIER					(2.0)
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 { u8"Virtual Chess 64 (U) (M3) 00000000 000B97DC.mid", u8"", u8"Track 00", 0 },
 { u8"Virtual Chess 64 (U) (M3) 00000001 000BA374.mid", u8"", u8"Track 01", 0 },
 { u8"Virtual Chess 64 (U) (M3) 00000002 000BAF24.mid", u8"", u8"Track 02", 0 },

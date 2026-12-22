@@ -30,6 +30,11 @@
 #define NS4_REVERB_OPTIONS					ns4::CMidiFile::NS4_OVER_127_FF_MAPS_TO_00 | ns4::CMidiFile::NS4_OVER_127_INVERT
 #define NS4_CHANNEL_DETERMINES_PROGRAM		true
 
+#define NS4_OVERSAMPLING					(1 << 2)
+#define NS4_OVERSAMPLING_BW					22050.0 / 3.0
+#define NS4_ANTI_ALIASING_LEVEL				2
+#define NS4_ANTI_ALIASING_HZ				20000.0
+
 
 
 { u8"Wave Race 64 (U) (V1.1) 00000003 007AE8B0.mid", u8"Wave Race 64 (U) (V1.1) 00000003 007AE8B0.mid TrackParseDebug.txt", u8"Title Theme", 0x0B,

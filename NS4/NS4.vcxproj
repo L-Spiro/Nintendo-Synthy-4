@@ -266,6 +266,7 @@
     <None Include="Src\Games\NS4GaspFightersNextreamFiles.inl" />
     <None Include="Src\Games\NS4HyperOlympicsInNagano64Files.inl" />
     <None Include="Src\Games\NS4IndianaJonesAndTheInfernalMachineFiles.inl" />
+    <None Include="Src\Games\NS4WetrixFiles.inl" />
     <None Include="Src\Games\NS4InternationalSuperstarSoccer2000Files.inl" />
     <None Include="Src\Games\NS4MahjongMasterFiles.inl" />
     <None Include="Src\Games\NS4MarioNoPhotopieFiles.inl" />
@@ -514,6 +515,7 @@
     <None Include="Src\Reverb\Taps\NS4ReverbMischiefMakers0.inl" />
     <None Include="Src\Reverb\Taps\NS4ReverbMissionImpossible0.inl" />
     <None Include="Src\Reverb\Taps\NS4ReverbLibultraBigRoom0.inl" />
+    <None Include="Src\Reverb\Taps\NS4ReverbLibultraSmallRoom0.inl" />
     <None Include="Src\Reverb\Taps\NS4ReverbMrcMultiRacingChampionship0.inl" />
     <None Include="Src\Reverb\Taps\NS4ReverbPerfectDarkLeft0.inl" />
     <None Include="Src\Reverb\Taps\NS4ReverbPerfectDarkRight0.inl" />

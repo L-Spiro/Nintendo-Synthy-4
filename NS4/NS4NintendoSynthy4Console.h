@@ -517,7 +517,8 @@ int oldmain() {
 //#include "Src/Games/NS4TamiyaRacing64ProtoFiles.inl"
 //#include "Src/Games/NS4VirtualProWrestling64Files.inl"
 //#include "Src/Games/NS4IndyRacing2000Files.inl"
-#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
+//#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
+#include "Src/Games/NS4WetrixFiles.inl"
 
 //#include "Src/Games/NS4OnegaiMonstersFiles.inl"
 
