@@ -4,7 +4,7 @@
 #define NS4_FOLDER							u8"Indiana Jones and the Infernal Machine"
 #define NS4_BANK							u8"00"
 #define NS4_MUSYX							1
-#define NS4_MUSYX_VOICES					16
+#define NS4_MUSYX_VOICES					32
 #define NS4_ORIG_HZ							22050
 #define NS4_REVERB_TRACKS					1
 #define NS4_IGNORE_REVERB					true
