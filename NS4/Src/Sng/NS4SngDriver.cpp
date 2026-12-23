@@ -35,7 +35,8 @@ namespace ns4 {
 		m_ui64Tick( 0 ),
 		m_i32RandomSeed( 0x12345678 ),
 		m_bBadRead( false ),
-		m_bStopAtLoops( true ) {
+		m_bStopAtLoops( true ),
+		m_bIgnoreLoops( false ) {
 	}
 
 
@@ -1485,6 +1486,10 @@ namespace ns4 {
 						i32Idx = -1;
 					}
 				}
+				else if ( m_bIgnoreLoops ) {
+					scChan.ui8ForStackCount = uint8_t( i32Idx );
+					return NS4_SNG_NULL;
+				}
 				else {
 					RecordLoop( uint32_t( i32Idx ) );
 				}
@@ -1556,6 +1561,9 @@ namespace ns4 {
 				ui32Off += PeekByte( _ui32Ptr++ );
 				scChan.ui32PitchBend = scChan.ui32PitchBendBase == NS4_SNG_NULL ? NS4_SNG_NULL : scChan.ui32PitchBendBase + ui32Off;
 				scChan.ui16ContPbRepeatCount = 1;
+				if ( m_bIgnoreLoops && scChan.ui32Base + ui32Data < _ui32Ptr ) {
+					return NS4_SNG_NULL;
+				}
 				return scChan.ui32Base + ui32Data;
 			}
 			case 0xA2 : {	// Freverb.

@@ -1178,6 +1178,7 @@ namespace ns4 {
 		sdDriver.SetUpdateRate( m_sSettings.ui32SngUpdateHz );
 		sdDriver.SetTempoScale( m_i16SngTempoScale );
 		sdDriver.SetFreqOffset( m_fSngFreqOffset );
+		sdDriver.SetIgnoreLoops( m_sSettings.bIgnoreLoops );
 		sdDriver.Play( m_sSettings.ui32Bank, m_sSettings.ui32SngFlags, m_vSngDetune, ui64MaxTicks, true, vSngTracks );
 		for ( size_t I = 0; I < sdDriver.Warnings().size(); ++I ) {
 			std::printf( "SNG: %s\r\n", sdDriver.Warnings()[I].c_str() );

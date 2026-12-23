@@ -128,6 +128,14 @@ namespace ns4 {
 		void													SetUpdateRate( uint32_t _ui32Hz ) { m_ui32UpdateHz = _ui32Hz ? _ui32Hz : 60; }
 
 		/**
+		 * Sets whether the song's loops are ignored (NS4_E_GLOBAL_IGNORE_LOOPS).  When they are, an infinite loop's end (96) and a backwards
+		 *	goto (A1) end their channel instead of jumping back, so the song plays once and stops.
+		 *
+		 * \param _bIgnore If true, infinite loops are not taken.
+		 */
+		void													SetIgnoreLoops( bool _bIgnore ) { m_bIgnoreLoops = _bIgnore; }
+
+		/**
 		 * Gets the time between player updates in microseconds (1,000,000 / the update rate, rounded down).
 		 *
 		 * \return Returns the time between updates.
@@ -412,6 +420,9 @@ namespace ns4 {
 
 		/** If true, recording stops at each channel's first infinite loop. */
 		bool													m_bStopAtLoops;
+
+		/** If true, infinite loops and backwards gotos are not taken, so the song plays once. */
+		bool													m_bIgnoreLoops;
 
 
 		// == Functions.
