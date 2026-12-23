@@ -45,6 +45,7 @@ namespace ns4 {
 			NS4_SF_VOLUME_ON_PB_FRAME							= (1 << 7),	/**< The volume stream is advanced when the pitch-bend stream's frame is due, and then by at least one tick (libmus 1998). */
 			NS4_SF_RAW_VELOCITY									= (1 << 8),	/**< Note velocities are used as stored: the high bit does not turn velocities off (libmus 1998). */
 			NS4_SF_VELOCITY_OFF_AT_START						= (1 << 9),	/**< Channels start with velocities off (as after 9A) instead of on (libmus 1998). */
+			NS4_SF_LIBMUS_1997									= (1 << 10),	/**< The 1997 player (Snowboard Kids): note 0 is the rest, velocities go through a table, samples start at once, the transpose is added every frame, and the envelope steps are divided out. */
 		};
 
 
@@ -325,6 +326,12 @@ namespace ns4 {
 		/** The rest note. */
 		static constexpr uint32_t								NS4_SNG_REST = 96;
 
+		/** The rest note of the 1997 player (NS4_SF_LIBMUS_1997). */
+		static constexpr uint32_t								NS4_SNG_REST_1997 = 0;
+
+		/** The velocity table of the 1997 player (NS4_SF_LIBMUS_1997): note and default velocities are looked up in it. */
+		static const uint8_t									m_ui8Velocity1997[128];
+
 		/** The rebuilt song. */
 		std::vector<uint8_t>									m_vImage;
 
@@ -558,6 +565,11 @@ namespace ns4 {
 		 * Advances the envelope (__MusIntProcessEnvelope()).
 		 */
 		void													ProcessEnvelope();
+
+		/**
+		 * Advances the envelope of the 1997 player (NS4_SF_LIBMUS_1997).
+		 */
+		void													ProcessEnvelope1997();
 
 		/**
 		 * Advances the pan sweep (__MusIntProcessSweep()).

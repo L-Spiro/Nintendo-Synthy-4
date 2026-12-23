@@ -8,6 +8,17 @@
 
 namespace ns4 {
 
+	const uint8_t CSngDriver::m_ui8Velocity1997[128] = {
+		30, 30, 30, 30, 30, 30, 30, 30, 35, 35, 35, 35, 35, 35, 35, 35,
+		40, 40, 40, 40, 40, 40, 40, 40, 45, 45, 45, 45, 45, 45, 45, 45,
+		50, 50, 50, 50, 50, 50, 50, 50, 55, 55, 55, 55, 55, 55, 55, 55,
+		60, 60, 60, 60, 60, 60, 60, 60, 65, 65, 65, 65, 65, 65, 65, 65,
+		70, 70, 70, 70, 70, 70, 70, 70, 75, 75, 75, 75, 75, 75, 75, 75,
+		80, 80, 80, 80, 80, 80, 80, 80, 90, 90, 90, 90, 90, 90, 90, 90,
+		95, 95, 95, 95, 95, 95, 95, 95, 100, 100, 100, 100, 105, 105, 105, 105,
+		110, 110, 110, 110, 115, 115, 115, 115, 115, 115, 115, 115, 120, 120, 124, 127,
+	};
+
 	CSngDriver::CSngDriver() :
 		m_bOldStyle( false ),
 		m_pvTracks( nullptr ),
@@ -759,11 +770,15 @@ namespace ns4 {
 		}
 		scChan.ui32Data = ui32Ptr;
 
+		const bool b1997 = (m_ui32Flags & NS4_SF_LIBMUS_1997) != 0;
+		const uint32_t ui32Rest = b1997 ? NS4_SNG_REST_1997 : NS4_SNG_REST;
 		if ( ui32Ptr == NS4_SNG_NULL ) {
 			// Hit the end (or a byte that is not in the debug text): stop the voice.
 			if ( scChan.ui8Playing ) {
 				scChan.ui8Playing = 0;
-				Emit( NS4_DVC_VOLUME, 0, FrameMicros() );
+				if ( !b1997 ) {
+					Emit( NS4_DVC_VOLUME, 0, FrameMicros() );
+				}
 				Emit( NS4_DVC_STOP );
 			}
 			return;
@@ -780,13 +795,16 @@ namespace ns4 {
 				scChan.ui8VelocityOn = 0;
 				scChan.ui8DefaultVelocity = ui8Vel;
 			}
+			if ( b1997 ) {
+				ui8Vel = m_ui8Velocity1997[ui8Vel & 0x7F];
+			}
 			// libmus 98.12.15: rests no longer store their velocity, so the note being released keeps its volume.
-			if ( ui32Note != NS4_SNG_REST || (m_ui32Flags & NS4_SF_REST_SETS_VELOCITY) ) {
+			if ( ui32Note != ui32Rest || (m_ui32Flags & NS4_SF_REST_SETS_VELOCITY) ) {
 				scChan.ui8Velocity = ui8Vel;
 			}
 		}
 		else {
-			scChan.ui8Velocity = scChan.ui8DefaultVelocity;
+			scChan.ui8Velocity = b1997 ? m_ui8Velocity1997[scChan.ui8DefaultVelocity & 0x7F] : scChan.ui8DefaultVelocity;
 		}
 
 		bool bReadLength = true;
@@ -830,18 +848,18 @@ namespace ns4 {
 		// Waves without a sample (0xFFFF in the wave table) are rests.
 		if ( scChan.ui32Drums == NS4_SNG_NULL ) {
 			if ( !m_bOldStyle && scChan.ui16Wave < m_vWaveTable.size() && m_vWaveTable[scChan.ui16Wave] == 0xFFFF ) {
-				ui32Note = NS4_SNG_REST;
+				ui32Note = ui32Rest;
 			}
 		}
 
-		if ( ui32Note != NS4_SNG_REST && scChan.ui32Drums != NS4_SNG_NULL ) {
+		if ( ui32Note != ui32Rest && scChan.ui32Drums != NS4_SNG_NULL ) {
 			auto aFound = m_mDrums.find( DrumKey( scChan.ui32Drums, ui32Note ) );
 			if ( aFound == m_mDrums.end() ) {
 				char szBuffer[160];
 				std::snprintf( szBuffer, sizeof( szBuffer ), "Track %u plays drum %u, which is not in the debug text, at frame %llu; it is played as a rest.",
 					uint32_t( m_stChannel ), DrumKey( scChan.ui32Drums, ui32Note ), static_cast<unsigned long long>(m_ui64Tick) );
 				Warn( szBuffer );
-				ui32Note = NS4_SNG_REST;
+				ui32Note = ui32Rest;
 			}
 			else {
 				scChan.ui16Wave = aFound->second.ui16Wave;
@@ -851,7 +869,7 @@ namespace ns4 {
 			}
 		}
 
-		if ( ui32Note != NS4_SNG_REST ) {
+		if ( ui32Note != ui32Rest ) {
 			// The envelope and pan sweep.
 			if ( !scChan.ui8EnvTriggerOff ) { InitEnvelope(); }
 			if ( scChan.ui8SweepSpeed ) {
@@ -865,6 +883,9 @@ namespace ns4 {
 			if ( m_bOldStyle ) {
 				// "Old Song Style" waves are the samples.
 				ui32Sound = scChan.ui16Wave;
+				if ( b1997 && m_pvDetune && ui32Sound >= m_pvDetune->size() ) {
+					ui32Sound = 0;
+				}
 			}
 			else if ( scChan.ui16Wave < m_vWaveTable.size() && m_vWaveTable[scChan.ui16Wave] != NS4_SNG_NULL ) {
 				ui32Sound = m_vWaveTable[scChan.ui16Wave];
@@ -874,7 +895,23 @@ namespace ns4 {
 				std::snprintf( szBuffer, sizeof( szBuffer ), "Track %u uses wave %u, which is not in the debug text's instrument list.", uint32_t( m_stChannel ), scChan.ui16Wave );
 				Warn( szBuffer );
 			}
-			if ( !scChan.ui8TriggerOff ) {
+			if ( b1997 ) {
+				if ( !scChan.ui8TriggerOff ) {
+					if ( scChan.ui8Playing ) {
+						Emit( NS4_DVC_STOP );
+					}
+					scChan.ui8Playing = 1;
+					scChan.ui16OldVolume = 0xFFFF;
+					scChan.ui8OldPan = 0xFF;
+					Emit( NS4_DVC_START, (m_ui32Bank << 16) | uint16_t( ui32Sound ), (ui32Note << 8) | scChan.ui8Velocity );
+				}
+				scChan.fBaseNote = float( ui32Note ) + Detune( ui32Sound );
+				if ( scChan.ui8Playing ) {
+					SetPitch( scChan.fFreqOffset + scChan.fVibrato + float( scChan.i8WobbleCurrent ) );
+					SetVolumeAndPan();
+				}
+			}
+			else if ( !scChan.ui8TriggerOff ) {
 				scChan.bPending = true;
 				scChan.ui16PendingSound = uint16_t( ui32Sound );
 				scChan.ui8PendingNote = uint8_t( ui32Note );
@@ -887,9 +924,11 @@ namespace ns4 {
 					FlushPending();
 				}
 			}
-			scChan.fBaseNote = float( ui32Note ) + Detune( ui32Sound );
-			uint8_t ui8Transpose = uint8_t( scChan.ui8Transpose * (1 - scChan.ui8IgnoreTranspose) );
-			scChan.fBaseNote += float( int8_t( ui8Transpose ) );
+			if ( !b1997 ) {
+				scChan.fBaseNote = float( ui32Note ) + Detune( ui32Sound );
+				uint8_t ui8Transpose = uint8_t( scChan.ui8Transpose * (1 - scChan.ui8IgnoreTranspose) );
+				scChan.fBaseNote += float( int8_t( ui8Transpose ) );
+			}
 
 			// The effect (reverb) mix.
 			if ( scChan.ui8Reverb != scChan.ui8OldReverb ) {
@@ -961,7 +1000,16 @@ namespace ns4 {
 			}
 			scChan.fPortBase = fFreq;
 		}
-		fFreq += _fOffset + scChan.fPitchBendPrecalc;
+		if ( m_ui32Flags & NS4_SF_LIBMUS_1997 ) {
+			scChan.fPortBase = fFreq;
+			float fTranspose = float( int32_t( int8_t( scChan.ui8Transpose ) ) * (1 - int32_t( scChan.ui8IgnoreTranspose )) );
+			scChan.ui8IgnoreTranspose = 0;
+			fFreq += _fOffset + fTranspose;
+			fFreq = float( double( fFreq ) + double( scChan.fBendRange ) * double( scChan.fPitchBend ) );
+		}
+		else {
+			fFreq += _fOffset + scChan.fPitchBendPrecalc;
+		}
 		if ( fFreq == scChan.fOldFrequency ) { return; }
 		scChan.fOldFrequency = fFreq;
 		fFreq = PowerOf2( float( double( fFreq ) * (1.0 / 12.0) ) );
@@ -1022,6 +1070,10 @@ namespace ns4 {
 			if ( --scChan.ui8EnvCount != 0 ) { return; }
 		}
 		scChan.ui8EnvCount = scChan.ui8EnvSpeed;
+		if ( m_ui32Flags & NS4_SF_LIBMUS_1997 ) {
+			ProcessEnvelope1997();
+			return;
+		}
 
 		switch ( scChan.ui8EnvPhase ) {
 			case 1 : {
@@ -1055,6 +1107,59 @@ namespace ns4 {
 				if ( i32Count < int32_t( scChan.ui8EnvReleaseSpeed ) ) {
 					scChan.ui8EnvCurrent = uint8_t( int32_t( scChan.ui8ReleaseStartVol ) -
 						Trunc( scChan.fEnvReleaseCalc * float( i32Count ) * float( scChan.ui8ReleaseStartVol ) ) );
+				}
+				else {
+					++scChan.ui8EnvPhase;
+					scChan.ui8EnvCurrent = 0;
+				}
+				break;
+			}
+			default : {}
+		}
+	}
+
+	/**
+	 * Advances the envelope of the 1997 player (NS4_SF_LIBMUS_1997): the ticks are divided by the speed, the steps are multiplied
+	 *	out from the reciprocals of the rates, and the whole level is truncated.
+	 */
+	void CSngDriver::ProcessEnvelope1997() {
+		NS4_SNG_CHANNEL &scChan = (*m_pscChannel);
+		auto Trunc = []( float _fVal ) -> int32_t {
+			if ( !(_fVal > -2147483648.0f && _fVal < 2147483648.0f) ) { return 0; }
+			return int32_t( _fVal );
+		};
+		uint32_t ui32Speed = scChan.ui8EnvSpeed ? scChan.ui8EnvSpeed : 1;
+		switch ( scChan.ui8EnvPhase ) {
+			case 1 : {
+				uint32_t ui32Count = ((scChan.ui32ChannelFrame - scChan.ui32NoteStartFrame) >> 8) / ui32Speed;
+				if ( ui32Count < scChan.ui8EnvAttackSpeed ) {
+					float fStep = float( int32_t( scChan.ui8EnvMaxVol ) - int32_t( scChan.ui8EnvInitVol ) ) * scChan.fEnvAttackCalc * float( ui32Count );
+					scChan.ui8EnvCurrent = uint8_t( Trunc( float( scChan.ui8EnvInitVol ) + fStep ) );
+				}
+				else {
+					++scChan.ui8EnvPhase;
+					scChan.ui8EnvCurrent = scChan.ui8EnvMaxVol;
+				}
+				break;
+			}
+			case 2 : {
+				uint32_t ui32Count = (((scChan.ui32ChannelFrame - scChan.ui32NoteStartFrame) >> 8) - scChan.ui8EnvAttackSpeed) / ui32Speed;
+				if ( ui32Count < scChan.ui8EnvDecaySpeed ) {
+					float fStep = float( int32_t( scChan.ui8EnvSustainVol ) - int32_t( scChan.ui8EnvMaxVol ) ) * scChan.fEnvDecayCalc * float( ui32Count );
+					scChan.ui8EnvCurrent = uint8_t( Trunc( float( scChan.ui8EnvMaxVol ) + fStep ) );
+				}
+				else {
+					++scChan.ui8EnvPhase;
+					scChan.ui8EnvCurrent = scChan.ui8EnvSustainVol;
+				}
+				break;
+			}
+			case 4 : {
+				uint32_t ui32Count = ((scChan.ui32ChannelFrame - scChan.ui32ReleaseFrame) >> 8) / ui32Speed;
+				if ( ui32Count < scChan.ui8EnvReleaseSpeed ) {
+					float fStart = float( scChan.ui8ReleaseStartVol );
+					float fStep = fStart * scChan.fEnvReleaseCalc * float( ui32Count );
+					scChan.ui8EnvCurrent = uint8_t( Trunc( fStart - fStep ) );
 				}
 				else {
 					++scChan.ui8EnvPhase;
@@ -1127,7 +1232,13 @@ namespace ns4 {
 		NS4_SNG_CHANNEL &scChan = (*m_pscChannel);
 		int32_t i32Temp = int32_t( scChan.ui16Count ) - int32_t( scChan.ui8VibDelay );
 		if ( i32Temp > 0 ) {
-			scChan.fVibrato = std::sin( float( i32Temp ) * scChan.fVibPrecalc ) * scChan.fVibAmount;
+			if ( m_ui32Flags & NS4_SF_LIBMUS_1997 ) {
+				float fPhase = float( i32Temp ) / float( scChan.ui8VibSpeed ) * 2.0f;
+				scChan.fVibrato = std::sin( float( double( fPhase ) * 3.1415926 ) ) * scChan.fVibAmount;
+			}
+			else {
+				scChan.fVibrato = std::sin( float( i32Temp ) * scChan.fVibPrecalc ) * scChan.fVibAmount;
+			}
 			return scChan.fVibrato;
 		}
 		// libmus 1998 keeps applying the last offset during the delay.
@@ -1428,8 +1539,10 @@ namespace ns4 {
 				scChan.ui32Drums = NS4_SNG_NULL;
 				break;
 			}
-			case 0xA0 : {	// Fprint.
-				++_ui32Ptr;
+			case 0xA0 : {	// Fprint (no parameter in the 1997 player).
+				if ( !(m_ui32Flags & NS4_SF_LIBMUS_1997) ) {
+					++_ui32Ptr;
+				}
 				break;
 			}
 			case 0xA1 : {	// Fgoto.
@@ -1520,6 +1633,21 @@ namespace ns4 {
 	 */
 	void CSngDriver::SetEnvelope( const uint8_t * _pui8Env ) {
 		NS4_SNG_CHANNEL &scChan = (*m_pscChannel);
+		if ( m_ui32Flags & NS4_SF_LIBMUS_1997 ) {
+			auto Recip = []( uint8_t _ui8Rate ) -> float { return float( 1.0 / double( float( _ui8Rate ) ) ); };
+			scChan.ui8EnvSpeed = _pui8Env[0] ? _pui8Env[0] : 1;
+			scChan.ui8EnvInitVol = _pui8Env[1];
+			scChan.ui8EnvAttackSpeed = _pui8Env[2] ? _pui8Env[2] : 1;
+			scChan.fEnvAttackCalc = Recip( scChan.ui8EnvAttackSpeed );
+			scChan.ui8EnvMaxVol = _pui8Env[3];
+			scChan.ui8EnvDecaySpeed = _pui8Env[4] ? _pui8Env[4] : 1;
+			scChan.fEnvDecayCalc = Recip( scChan.ui8EnvDecaySpeed );
+			scChan.ui8EnvSustainVol = _pui8Env[5];
+			scChan.ui8EnvReleaseSpeed = _pui8Env[6] ? _pui8Env[6] : 1;
+			scChan.fEnvReleaseCalc = Recip( scChan.ui8EnvReleaseSpeed );
+			scChan.i32EnvSpeedCalc = 1024 / int32_t( scChan.ui8EnvSpeed );
+			return;
+		}
 		// libmus 1998 reads the speed and the rates as signed bytes when it calculates the steps (the stored values stay unsigned).
 		const bool bSigned = (m_ui32Flags & NS4_SF_SIGNED_ENV_RATES) != 0;
 		auto Rate = [&]( uint8_t _ui8Value ) -> int32_t { return bSigned ? int32_t( int8_t( _ui8Value ) ) : int32_t( _ui8Value ); };
