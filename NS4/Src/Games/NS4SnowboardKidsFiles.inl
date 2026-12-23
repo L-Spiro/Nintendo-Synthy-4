@@ -13,7 +13,7 @@
 #define NS4_ORIG_HZ							22047
 #define NS4_SNG_MASTER_VOLUME				0x60FF
 #define NS4_CURVE							20.0
-#define NS4_OUT_DIRECTORY					u8"F:\\N64OST\\Snowboard Kids\\"
+#define NS4_OUT_DIRECTORY					u8"C:\\N64OST\\Snowboard Kids\\"
 #define NS4_OUT_DIRECTORY_NUMBERS			NS4_OUT_DIRECTORY u8"Numbered\\"
 #define NS4_WET_FILTER_FREQ					0.0//(NS4_ORIG_HZ / 4.0)
 #define NS4_NO_PROGRAM_CHANGE_SORT			true
@@ -33,9 +33,10 @@
 
 { u8"Snowboard Kids (U) 00000000 00541D50.mid", u8"Snowboard Kids (U) 00000000 00541D50.mid TrackParseDebug.txt", u8"Title", 0x00 },
 { u8"Snowboard Kids (U) 00000001 005457B0.mid", u8"Snowboard Kids (U) 00000001 005457B0.mid TrackParseDebug.txt", u8"Menu", 0x00 },
-{ u8"Snowboard Kids (U) 00000007 00549EF0.mid", u8"Snowboard Kids (U) 00000007 00549EF0.mid TrackParseDebug.txt", u8"Course and Board Select", 0x00 },
+
 { u8"Snowboard Kids (U) 00000003 00546EE0.mid", u8"Snowboard Kids (U) 00000003 00546EE0.mid TrackParseDebug.txt", u8"Board Shop", 0x00 },
-{ u8"Snowboard Kids (U) 00000002 00546940.mid", u8"Snowboard Kids (U) 00000002 00546940.mid TrackParseDebug.txt", u8"Race Start", 0x00 },
+{ u8"Snowboard Kids (U) 00000005 00549650.mid", u8"Snowboard Kids (U) 00000005 00549650.mid TrackParseDebug.txt", u8"Race Start", 0x00 },
+{ u8"Snowboard Kids (U) 00000002 00546940.mid", u8"Snowboard Kids (U) 00000002 00546940.mid TrackParseDebug.txt", u8"Course and Board Select", 0x00 },
 { u8"Snowboard Kids (U) 0000000E 0057E350.mid", u8"Snowboard Kids (U) 0000000E 0057E350.mid TrackParseDebug.txt", u8"Rookie Mountain & Ninja Land", 0x00 },
 { u8"Snowboard Kids (U) 00000009 00552640.mid", u8"Snowboard Kids (U) 00000009 00552640.mid TrackParseDebug.txt", u8"Big Snowman", 0x00 },
 { u8"Snowboard Kids (U) 0000000A 0055C020.mid", u8"Snowboard Kids (U) 0000000A 0055C020.mid TrackParseDebug.txt", u8"Sunset Rock", 0x00 },
@@ -44,7 +45,8 @@
 { u8"Snowboard Kids (U) 00000010 0058F6B0.mid", u8"Snowboard Kids (U) 00000010 0058F6B0.mid TrackParseDebug.txt", u8"Dizzy Land", 0x00 },
 { u8"Snowboard Kids (U) 0000000D 005757B0.mid", u8"Snowboard Kids (U) 0000000D 005757B0.mid TrackParseDebug.txt", u8"Quicksand Valley & Training", 0x00 },
 { u8"Snowboard Kids (U) 0000000F 00585570.mid", u8"Snowboard Kids (U) 0000000F 00585570.mid TrackParseDebug.txt", u8"Silver Mountain", 0x00 },
-{ u8"Snowboard Kids (U) 00000005 00549650.mid", u8"Snowboard Kids (U) 00000005 00549650.mid TrackParseDebug.txt", u8"Race Goal", 0x00 },
-{ u8"Snowboard Kids (U) 00000006 00549AA0.mid", u8"Snowboard Kids (U) 00000006 00549AA0.mid TrackParseDebug.txt", u8"Results", 0x00 },
+
+{ u8"Snowboard Kids (U) 00000006 00549AA0.mid", u8"Snowboard Kids (U) 00000006 00549AA0.mid TrackParseDebug.txt", u8"Race Goal", 0x00 },	//
+{ u8"Snowboard Kids (U) 00000007 00549EF0.mid", u8"Snowboard Kids (U) 00000007 00549EF0.mid TrackParseDebug.txt", u8"Results", 0x00 },
 { u8"Snowboard Kids (U) 00000004 005487A0.mid", u8"Snowboard Kids (U) 00000004 005487A0.mid TrackParseDebug.txt", u8"Skill Games", 0x00 },
 { u8"Snowboard Kids (U) 00000008 0054AFE0.mid", u8"Snowboard Kids (U) 00000008 0054AFE0.mid TrackParseDebug.txt", u8"Ending", 0x00 },

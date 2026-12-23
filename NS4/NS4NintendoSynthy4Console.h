@@ -376,7 +376,7 @@ int oldmain() {
 //#include "Src/Games/NS4BustAMove99Files.inl"
 //#include "Src/Games/NS4Rayman2TheGreatEscapeFiles.inl"
 //#include "Src/Games/NS4SpaceStationSiliconValleyFiles.inl"
-//#include "Src/Games/NS4SnowboardKidsFiles.inl"
+#include "Src/Games/NS4SnowboardKidsFiles.inl"
 //#include "Src/Games/NS4WarGodsFiles.inl"
 //#include "Src/Games/NS4WarGodsOstFiles.inl"
 //#include "Src/Games/NS4WCWvsnWoWorldTourFiles.inl"
@@ -520,7 +520,7 @@ int oldmain() {
 //#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
 //#include "Src/Games/NS4WetrixFiles.inl"
 //#include "Src/Games/NS4TetrisphereFiles.inl"
-#include "Src/Games/NS4SnowboardKids2Files.inl"
+//#include "Src/Games/NS4SnowboardKids2Files.inl"
 
 //#include "Src/Games/NS4OnegaiMonstersFiles.inl"
 
