@@ -26,7 +26,11 @@
 { u8"Snowboard Kids 2 (U) 00000001 00686740.mid", u8"Snowboard Kids 2 (U) 00000001 00686740.mid TrackParseDebug.txt", u8"Preparation for Race", 0x01 },
 { u8"Snowboard Kids 2 (U) 00000003 00687070.mid", u8"Snowboard Kids 2 (U) 00000003 00687070.mid TrackParseDebug.txt", u8"Theme of Snow Town", 0x02 },
 { u8"Snowboard Kids 2 (U) 00000004 006884D0.mid", u8"Snowboard Kids 2 (U) 00000004 006884D0.mid TrackParseDebug.txt", u8"Shop Theme", 0x01 },
-{ u8"Snowboard Kids 2 (U) 00000005 00688950.mid", u8"Snowboard Kids 2 (U) 00000005 00688950.mid TrackParseDebug.txt", u8"Changing Rules", 0x01 },	// Remove loop points.
+{ u8"Snowboard Kids 2 (U) 00000005 00688950.mid", u8"Snowboard Kids 2 (U) 00000005 00688950.mid TrackParseDebug.txt", u8"Changing Rules", 0x01,
+	1, {
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_IGNORE_LOOPS },
+	},
+},
 { u8"Snowboard Kids 2 (U) 00000006 00688C40.mid", u8"Snowboard Kids 2 (U) 00000006 00688C40.mid TrackParseDebug.txt", u8"Ready…Go!", 0x01 },
 { u8"Snowboard Kids 2 (U) 0000000C 0068D260.mid", u8"Snowboard Kids 2 (U) 0000000C 0068D260.mid TrackParseDebug.txt", u8"Snowboard Street", 0x02 },
 { u8"Snowboard Kids 2 (U) 00000013 00699E00.mid", u8"Snowboard Kids 2 (U) 00000013 00699E00.mid TrackParseDebug.txt", u8"X-Course", 0x03 },
