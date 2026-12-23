@@ -185,12 +185,15 @@ namespace ns4 {
 		m_bKonami = false;
 		m_bSng = false;
 		m_bMusyX = false;
+		m_bDcm = false;
 		m_bMuteDriverTracks = false;
 		m_sMutedDriverTracks.clear();
 		m_sMutedDriverSounds.clear();
 		m_vSngSetBytes.clear();
 		m_i16SngTempoScale = 0x80;
 		m_fSngFreqOffset = 0.0f;
+		m_ui16DcmMasterVolume = 0x7FFF;
+		m_bDcmLoop = true;
 		m_ui32DriverBank = 0;
 		m_ui64DriverRenderTicks = 0;
 		m_hHeader.ui16Division = 0;
@@ -212,6 +215,9 @@ namespace ns4 {
 	 */
 	bool CMidiFile::LoadFromMemory( const std::vector<uint8_t> &_vData ) {
 		Reset();
+		if ( CDcmDriver::IsDcm( _vData ) ) {
+			return LoadDcm( _vData );
+		}
 		size_t stOffset = 0;
 #define NS4_READ_32( VAL )					if ( stOffset + sizeof( uint32_t ) > _vData.size() ) { return false; } VAL = _byteswap_ulong( (*reinterpret_cast<const uint32_t *>(&_vData[stOffset])) ); stOffset += sizeof( uint32_t )
 #define NS4_READ_16( VAL )					if ( stOffset + sizeof( uint16_t ) > _vData.size() ) { return false; } VAL = _byteswap_ushort( (*reinterpret_cast<const uint16_t *>(&_vData[stOffset])) ); stOffset += sizeof( uint16_t )
@@ -1057,6 +1063,7 @@ namespace ns4 {
 		m_bKonami = true;
 		m_bSng = false;
 		m_bMusyX = false;
+		m_bDcm = false;
 		// The longest a song may take to reach its loop (30 minutes).
 		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
 
@@ -1139,6 +1146,7 @@ namespace ns4 {
 		m_bKonami = false;
 		m_bSng = true;
 		m_bMusyX = false;
+		m_bDcm = false;
 		// The longest a song may take to reach its loop (30 minutes).
 		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
 
@@ -1210,6 +1218,7 @@ namespace ns4 {
 		m_bKonami = false;
 		m_bSng = false;
 		m_bMusyX = true;
+		m_bDcm = false;
 		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
 
 		std::vector<CDriverVoiceEvents::NS4_DRIVER_TRACK> vTracks;
@@ -1227,6 +1236,55 @@ namespace ns4 {
 		m_vDriverRender.clear();
 		m_ui64DriverRenderTicks = 0;
 		BuildDriverTracks( vTracks, "MUSYX" );
+		return true;
+	}
+
+	/**
+	 * Loads a DCM module (Tetrisphere), then plays it to find its loop and build its tracks (see PlayDcm()).  The sound itself is rendered by
+	 *	RenderDriverNotesToStereo().
+	 *
+	 * \param _vData The contents of the ".dcm" file.
+	 * \return Returns true if the module was loaded.
+	 */
+	bool CMidiFile::LoadDcm( const std::vector<uint8_t> &_vData ) {
+		CDcmDriver dcDriver;
+		bool bLoaded = dcDriver.Load( _vData );
+		for ( size_t I = 0; I < dcDriver.Warnings().size(); ++I ) {
+			std::printf( "DCM: %s\r\n", dcDriver.Warnings()[I].c_str() );
+		}
+		if ( !bLoaded ) { return false; }
+		m_bKonami = false;
+		m_bSng = false;
+		m_bMusyX = false;
+		m_bDcm = true;
+		m_ui16DcmMasterVolume = m_sSettings.ui16DcmMasterVolume;
+		m_bDcmLoop = m_sSettings.bDcmLoop;
+		m_dcDcm = dcDriver;
+		return PlayDcm();
+	}
+
+	/**
+	 * Plays the loaded DCM module with the DCM driver to find its loop, and replaces the MIDI tracks with tracks that hold the timing
+	 *	(1 MIDI tick = 16 synthesizer samples), loop points, and note bookkeeping, one track per channel of the module.
+	 *
+	 * \return Returns true if the module played.
+	 */
+	bool CMidiFile::PlayDcm() {
+		if ( !m_bDcm ) { return false; }
+		const uint64_t ui64MaxTicks = uint64_t( 30.0 * 60.0 / DriverTickSeconds() );
+		m_dcDcm.SetSynthHz( m_sSettings.dDriverSynthHz );
+		m_dcDcm.SetMasterVolume( m_ui16DcmMasterVolume );
+		m_dcDcm.SetLoop( m_bDcmLoop );
+		std::vector<CDriverVoiceEvents::NS4_DRIVER_TRACK> vTracks;
+		bool bPlayed = m_dcDcm.Play( ui64MaxTicks, true, vTracks );
+		for ( size_t I = 0; I < m_dcDcm.Warnings().size(); ++I ) {
+			std::printf( "DCM: %s\r\n", m_dcDcm.Warnings()[I].c_str() );
+		}
+		if ( !bPlayed ) { return false; }
+		m_ui32DriverBank = m_sSettings.ui32Bank;
+		m_vDriverRender.clear();
+		m_ui64DriverRenderTicks = 0;
+		BuildDriverTracks( vTracks, "DCM" );
 		return true;
 	}
 
@@ -1451,11 +1509,11 @@ namespace ns4 {
 				if ( dtTrack.vEvents[J].dvcCmd == CDriverVoiceEvents::NS4_DVC_LOOP_END ) { ui64LoopEnd = dtTrack.vEvents[J].ui64Tick; }
 			}
 			if ( dtTrack.bLoops ) {
-				std::printf( "%s: Track %u (%.8X): loops %.3f-%.3f seconds.\r\n", _pcTag, uint32_t( (m_bSng || m_bMusyX) ? I : I + 1 ), dtTrack.ui32Offset,
+				std::printf( "%s: Track %u (%.8X): loops %.3f-%.3f seconds.\r\n", _pcTag, uint32_t( (m_bSng || m_bMusyX || m_bDcm) ? I : I + 1 ), dtTrack.ui32Offset,
 					ui64LoopStart / dTicksPerSecond, ui64LoopEnd / dTicksPerSecond );
 			}
 			else if ( dtTrack.bEnded ) {
-				std::printf( "%s: Track %u (%.8X): ends at %.3f seconds.\r\n", _pcTag, uint32_t( (m_bSng || m_bMusyX) ? I : I + 1 ), dtTrack.ui32Offset, ui64LastTick / dTicksPerSecond );
+				std::printf( "%s: Track %u (%.8X): ends at %.3f seconds.\r\n", _pcTag, uint32_t( (m_bSng || m_bMusyX || m_bDcm) ? I : I + 1 ), dtTrack.ui32Offset, ui64LastTick / dTicksPerSecond );
 			}
 		}
 	}
@@ -1476,16 +1534,20 @@ namespace ns4 {
 		m_bKonami = false;
 		m_bSng = false;
 		m_bMusyX = false;
+		m_bDcm = false;
 		m_bMuteDriverTracks = false;
 		m_sMutedDriverTracks.clear();
 		m_sMutedDriverSounds.clear();
 		m_vSngSetBytes.clear();
 		m_i16SngTempoScale = 0x80;
 		m_fSngFreqOffset = 0.0f;
+		m_ui16DcmMasterVolume = m_sSettings.ui16DcmMasterVolume;
+		m_bDcmLoop = m_sSettings.bDcmLoop;
 		m_ui32DriverBank = 0;
 		m_kdKonami = CKonamiDriver();
 		m_sdSng = CSngDriver();
 		m_mxMusyX = CMusyXDriver();
+		m_dcDcm = CDcmDriver();
 		m_vSngDetune.clear();
 		m_vDriverRender.clear();
 		m_ui64DriverRenderTicks = 0;
@@ -1536,7 +1598,7 @@ namespace ns4 {
 		if ( m_bMusyX ) {
 			return RenderMusyXVoiceToStereo( _aResult, _stTrack, _troOptions, _sbSoundBank, _paWet, _pui64TimeOfLastSound, _pdStartTime );
 		}
-		if ( m_bKonami || m_bSng ) {
+		if ( m_bKonami || m_bSng || m_bDcm ) {
 			return RenderDriverNotesToStereo( _aResult, _stTrack, _troOptions, _sbSoundBank, _paWet, _pui64TimeOfLastSound, _pdStartTime );
 		}
 		//lwaudio aResult = CWavLib::AllocateSamples( 2, _troOptions.uiMaxSamples );
@@ -2594,7 +2656,7 @@ namespace ns4 {
 	}
 
 	/**
-	 * Renders a track of a Konami sequence or SNG song to stereo audio.  The driver is played (with its tracks looping freely, as in
+	 * Renders a track of a Konami sequence, SNG song, or DCM module to stereo audio.  The driver is played (with its tracks looping freely, as in
 	 *	the game) for the length of the render, and its synthesizer commands are applied the way libultra applies them: volumes are
 	 *	squared and ramped exponentially, pan and effect mix use the equal-power table.
 	 *
@@ -2617,15 +2679,22 @@ namespace ns4 {
 		const double dGameHz = m_sSettings.dDriverGameHz;
 		const double dOutHz = double( _troOptions.uiSampleRate );
 		const double dTickToSamples = DriverTickSeconds() * dOutHz;		// Output samples per driver update.
-		const char * pcTag = m_bSng ? "SNG" : "KONAMI";
+		const char * pcTag = m_bDcm ? "DCM" : (m_bSng ? "SNG" : "KONAMI");
 		// What a pitch ratio of 1.0 means: libmus uses libultra's meaning (the output rate), the Konami driver's ratios are relative to the sample's rate.
-		const CDriverVoiceEvents::NS4_DRIVER_PITCH_MODES dpmPitchMode = m_bSng ? CDriverVoiceEvents::NS4_DPM_OUTPUT_RATE : CDriverVoiceEvents::NS4_DPM_SAMPLE_RATE;
+		const CDriverVoiceEvents::NS4_DRIVER_PITCH_MODES dpmPitchMode = (m_bSng || m_bDcm) ? CDriverVoiceEvents::NS4_DPM_OUTPUT_RATE : CDriverVoiceEvents::NS4_DPM_SAMPLE_RATE;
+		const bool bTrackIsDriverTrack = m_bSng || m_bDcm;
 		const uint64_t ui64MaxSamples = min( uint64_t( _troOptions.uiMaxSamples ), uint64_t( _aResult[0].size() ) );
 
 		// Play the driver for the whole render (shared by all tracks).
 		uint64_t ui64Ticks = uint64_t( std::ceil( double( _troOptions.uiMaxSamples ) / dTickToSamples ) ) + 2;
 		if ( ui64Ticks != m_ui64DriverRenderTicks ) {
-			if ( m_bSng ) {
+			if ( m_bDcm ) {
+				m_dcDcm.SetSynthHz( dSynthHz );
+				m_dcDcm.SetMasterVolume( m_ui16DcmMasterVolume );
+				m_dcDcm.SetLoop( m_bDcmLoop );
+				m_dcDcm.Play( ui64Ticks, false, m_vDriverRender );
+			}
+			else if ( m_bSng ) {
 				m_sdSng.SetMasterVolume( m_sSettings.ui16SngMasterVolume );
 				m_sdSng.SetReverbBase( m_sSettings.ui8SngReverbBase );
 				m_sdSng.SetUpdateRate( m_sSettings.ui32SngUpdateHz );
@@ -2638,7 +2707,7 @@ namespace ns4 {
 		}
 		if ( _stTrack >= m_vDriverRender.size() || m_bMuteDriverTracks ) { return _aResult; }
 		// SNG driver tracks are numbered as the MIDI tracks are (track 0 is the master track); Konami driver track N is MIDI track N + 1.
-		if ( m_sMutedDriverTracks.find( m_bSng ? _stTrack : _stTrack + 1 ) != m_sMutedDriverTracks.end() ) { return _aResult; }
+		if ( m_sMutedDriverTracks.find( bTrackIsDriverTrack ? _stTrack : _stTrack + 1 ) != m_sMutedDriverTracks.end() ) { return _aResult; }
 		const std::vector<CDriverVoiceEvents::NS4_DRIVER_VOICE_EVENT> &vEvents = m_vDriverRender[_stTrack].vEvents;
 
 		// Finds the wave for a bank and sound.
@@ -2647,17 +2716,22 @@ namespace ns4 {
 			uint32_t ui32Key = (_ui32Bank << 16) | _ui32Sound;
 			auto aFound = mSamples.find( ui32Key );
 			if ( aFound != mSamples.end() ) { return aFound->second; }
-			const CSoundBank * psbBank = &_sbSoundBank;
-			if ( m_sSettings.pvDriverBanks && _ui32Bank < m_sSettings.pvDriverBanks->size() ) {
-				psbBank = &(*m_sSettings.pvDriverBanks)[_ui32Bank];
-			}
-			std::vector<const CSoundBank::NS4_SAMPLE *> vFound = psbBank->GatherSamples( _ui32Bank, _ui32Sound, 0x3C, 0x7F );
 			const CSoundBank::NS4_SAMPLE * psRet = nullptr;
-			for ( size_t I = 0; I < vFound.size() && !psRet; ++I ) {
-				if ( vFound[I]->sSample.Hz() ) { psRet = vFound[I]; }
+			if ( m_bDcm ) {
+				psRet = m_dcDcm.Sample( ui32Key );
+			}
+			else {
+				const CSoundBank * psbBank = &_sbSoundBank;
+				if ( m_sSettings.pvDriverBanks && _ui32Bank < m_sSettings.pvDriverBanks->size() ) {
+					psbBank = &(*m_sSettings.pvDriverBanks)[_ui32Bank];
+				}
+				std::vector<const CSoundBank::NS4_SAMPLE *> vFound = psbBank->GatherSamples( _ui32Bank, _ui32Sound, 0x3C, 0x7F );
+				for ( size_t I = 0; I < vFound.size() && !psRet; ++I ) {
+					if ( vFound[I]->sSample.Hz() ) { psRet = vFound[I]; }
+				}
 			}
 			if ( !psRet ) {
-				std::printf( "%s: Track %u: no sample for bank %.2X sound %.2X.\r\n", pcTag, uint32_t( m_bSng ? _stTrack : _stTrack + 1 ), _ui32Bank, _ui32Sound );
+				std::printf( "%s: Track %u: no sample for bank %.2X sound %.2X.\r\n", pcTag, uint32_t( bTrackIsDriverTrack ? _stTrack : _stTrack + 1 ), _ui32Bank, _ui32Sound );
 			}
 			mSamples[ui32Key] = psRet;
 			return psRet;
@@ -3062,6 +3136,20 @@ namespace ns4 {
 					}
 					case NS4_E_SNG_SET_FREQ_OFFSET : {
 						m_fSngFreqOffset = float( _pmMods[I].dOperandDouble0 );
+						break;
+					}
+					case NS4_E_DCM_SET_MASTER_VOLUME : {
+						m_ui16DcmMasterVolume = uint16_t( std::min<uint32_t>( _pmMods[I].ui32Operand0, 0x7FFF ) );
+						m_vDriverRender.clear();
+						m_ui64DriverRenderTicks = 0;
+						break;
+					}
+					case NS4_E_DCM_SET_LOOP : {
+						bool bLoop = _pmMods[I].ui32Operand0 != 0;
+						if ( bLoop != m_bDcmLoop ) {
+							m_bDcmLoop = bLoop;
+							PlayDcm();
+						}
 						break;
 					}
 					case NS4_E_MUTE_INST : {

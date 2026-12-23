@@ -5,6 +5,7 @@
 #include "../Konami/NS4KonamiDriver.h"
 #include "../Sng/NS4SngDriver.h"
 #include "../MusyX/NS4MusyXDriver.h"
+#include "../Dcm/NS4DcmDriver.h"
 #include "../Envelope/NS4Envelope.h"
 #include "../Operator/NS4LinearInterpolator.h"
 #include "../Sample/NS4Sampler.h"
@@ -489,6 +490,12 @@ namespace ns4 {
 			/** SNG: how many times per second the game runs the libmus player (60 in most games; Quake II runs it 30 times per second). */
 			uint32_t					ui32SngUpdateHz = 60;
 
+			/** DCM: the master volume the game gives the DCM player (scales every channel's volume, 0-0x7FFF).  Can be changed per song with NS4_E_DCM_SET_MASTER_VOLUME. */
+			uint16_t					ui16DcmMasterVolume = 0x7FFF;
+
+			/** DCM: if true, DCM songs start over when they end (the player's loop flag).  Can be changed per song with NS4_E_DCM_SET_LOOP. */
+			bool						bDcmLoop = true;
+
 			/** MusyX: if true, AddDebug_Standard() recognizes MusyX song "TrackParseDebug" files and the songs are played by the MusyX driver instead of the MIDI renderer.  The project of each sound bank comes from pvMusyXProjects. */
 			bool						bMusyX = false;
 
@@ -761,6 +768,13 @@ namespace ns4 {
 		 * \return Returns true if the song is a MusyX song.
 		 */
 		bool							IsMusyX() const { return m_bMusyX; }
+
+		/**
+		 * Determines if the loaded song is a DCM module (Tetrisphere; loaded from a ".dcm" file and played by the DCM driver).
+		 *
+		 * \return Returns true if the song is a DCM module.
+		 */
+		bool							IsDcm() const { return m_bDcm; }
 
 		/**
 		 * Resets the object back to scratch.
@@ -2974,6 +2988,8 @@ namespace ns4 {
 		bool							m_bSng;
 		/** If true, the tracks come from a MusyX "TrackParseDebug" file and are rendered by m_mxMusyX. */
 		bool							m_bMusyX;
+		/** If true, the tracks come from a DCM module and are rendered by m_dcDcm. */
+		bool							m_bDcm;
 		/** If true, NS4_E_MUTE_ALL_TRACKS was applied, so a Konami or SNG song (which is rendered by its driver, not from the tracks) renders silence. */
 		bool							m_bMuteDriverTracks;
 		/** The tracks (MIDI track indices) muted by NS4_E_MUTE_TRACK, NS4_E_MUTE_TAGGED_TRACKS, or NS4_E_MUTE_UNTAGGED_TRACKS, applied when a Konami or SNG song is rendered by its driver. */
@@ -2987,6 +3003,10 @@ namespace ns4 {
 		int16_t							m_i16SngTempoScale;
 		/** The frequency offset in semitones set by NS4_E_SNG_SET_FREQ_OFFSET. */
 		float							m_fSngFreqOffset;
+		/** The DCM player's master volume (m_sSettings.ui16DcmMasterVolume or NS4_E_DCM_SET_MASTER_VOLUME). */
+		uint16_t						m_ui16DcmMasterVolume;
+		/** If true, the DCM song starts over when it ends (m_sSettings.bDcmLoop or NS4_E_DCM_SET_LOOP). */
+		bool							m_bDcmLoop;
 		/** The bank with which the Konami sequence starts, or the SNG song's sample bank. */
 		uint32_t						m_ui32DriverBank;
 		/** The Konami driver holding the loaded sequence. */
@@ -2995,6 +3015,8 @@ namespace ns4 {
 		mutable CSngDriver				m_sdSng;
 		/** The MusyX driver holding the loaded song. */
 		mutable CMusyXDriver			m_mxMusyX;
+		/** The DCM driver holding the loaded module. */
+		mutable CDcmDriver				m_dcDcm;
 		/** The tuning of each sample of the SNG song's sample bank (libmus detune[], from the sound bank's Key Base and Fine Tune). */
 		std::vector<float>				m_vSngDetune;
 		/** The last Konami/SNG render (the commands each track sent to the synthesizer). */
@@ -3067,6 +3089,23 @@ namespace ns4 {
 		bool							AddDebug_MusyX( std::istream &_isStream );
 
 		/**
+		 * Loads a DCM module (Tetrisphere), then plays it to find its loop and build its tracks (see PlayDcm()).  The sound itself is rendered by
+		 *	RenderDriverNotesToStereo().
+		 *
+		 * \param _vData The contents of the ".dcm" file.
+		 * \return Returns true if the module was loaded.
+		 */
+		bool							LoadDcm( const std::vector<uint8_t> &_vData );
+
+		/**
+		 * Plays the loaded DCM module with the DCM driver to find its loop, and replaces the MIDI tracks with tracks that hold the timing
+		 *	(1 MIDI tick = 16 synthesizer samples), loop points, and note bookkeeping, one track per channel of the module.
+		 *
+		 * \return Returns true if the module played.
+		 */
+		bool							PlayDcm();
+
+		/**
 		 * Replaces the MIDI tracks with tracks built from the result of a driver's first play (Konami or SNG): 1 MIDI tick = 1 driver
 		 *	update, the loops become NS4_LOOP_START/NS4_LOOP_END controls, and the started voices become notes (bookkeeping used to find
 		 *	the end of songs that do not loop).
@@ -3077,7 +3116,7 @@ namespace ns4 {
 		void							BuildDriverTracks( const std::vector<CDriverVoiceEvents::NS4_DRIVER_TRACK> &_vTracks, const char * _pcTag );
 
 		/**
-		 * Renders a track of a Konami sequence or SNG song to stereo audio.  The driver is played (with its tracks looping freely, as in
+		 * Renders a track of a Konami sequence, SNG song, or DCM module to stereo audio.  The driver is played (with its tracks looping freely, as in
 		 *	the game) for the length of the render, and its synthesizer commands are applied the way libultra applies them: volumes are
 		 *	squared and ramped exponentially, pan and effect mix use the equal-power table.
 		 *
@@ -3118,11 +3157,12 @@ namespace ns4 {
 		/**
 		 * Gets the real time between driver updates.  Konami asks for an update every 5,000 microseconds and libmus (SNG) every 16,666 (at 60 updates per second),
 		 *	which libultra rounds to whole samples at the synthesizer rate (221 at 44,100 Hz), and those samples are played at the
-		 *	hardware's real rate.
+		 *	hardware's real rate.  DCM ticks are 16 synthesizer samples (the times of DCM events are exact).
 		 *
 		 * \return Returns the time between driver updates in seconds.
 		 */
 		double							DriverTickSeconds() const {
+			if ( m_bDcm ) { return CDcmDriver::TickSeconds( m_sSettings.dDriverGameHz ); }
 			if ( m_bMusyX ) { return CMusyXDriver::SamplesPerTick() / m_sSettings.dDriverGameHz; }
 			uint32_t ui32Samples = m_bSng ? CSngDriver::SamplesPerTick( m_sSettings.dDriverSynthHz, m_sSettings.ui32SngUpdateHz ) : CKonamiDriver::SamplesPerTick( m_sSettings.dDriverSynthHz );
 			return ui32Samples / m_sSettings.dDriverGameHz;

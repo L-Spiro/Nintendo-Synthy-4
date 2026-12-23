@@ -8,7 +8,7 @@ namespace ns4 {
 
 	/**
 	 * Class CDriverVoiceEvents
-	 * \brief Types shared by the sequence drivers that are played from their debug files (Konami, SNG/libmus).
+	 * \brief Types shared by the sequence drivers (Konami, SNG/libmus, MusyX, DCM).
 	 *
 	 * Description: Each driver is run one update (callback) at a time and records the commands it sends to the libultra synthesizer for
 	 *	each of its channels.  CMidiFile renders those commands the way libultra applies them.
@@ -18,7 +18,7 @@ namespace ns4 {
 		// == Enumerations.
 		/** Commands sent to the synthesizer. */
 		enum NS4_DRIVER_VOICE_CMDS : uint8_t {
-			NS4_DVC_START,		/**< alSynStartVoice().  ui32Parm0 = (bank << 16) | sound.  ui32Parm1 = (note << 8) | velocity (informational).  MusyX: fRatio = the start offset in samples. */
+			NS4_DVC_START,		/**< alSynStartVoice().  ui32Parm0 = (bank << 16) | sound.  ui32Parm1 = (note << 8) | velocity (informational).  MusyX: fRatio = the start offset in samples.  DCM: ui32Parm0 = (sample offset << 16) | instrument. */
 			NS4_DVC_STOP,		/**< alSynStopVoice(). */
 			NS4_DVC_PITCH,		/**< alSynSetPitch().  fRatio = playback ratio (see NS4_DRIVER_PITCH_MODES for what 1.0 means). */
 			NS4_DVC_VOLUME,		/**< alSynSetVol().  ui32Parm0 = volume (0-0x7FFF), ui32Parm1 = ramp time in microseconds. */

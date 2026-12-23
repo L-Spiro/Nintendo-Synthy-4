@@ -518,7 +518,8 @@ int oldmain() {
 //#include "Src/Games/NS4VirtualProWrestling64Files.inl"
 //#include "Src/Games/NS4IndyRacing2000Files.inl"
 //#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
-#include "Src/Games/NS4WetrixFiles.inl"
+//#include "Src/Games/NS4WetrixFiles.inl"
+#include "Src/Games/NS4TetrisphereFiles.inl"
 
 //#include "Src/Games/NS4OnegaiMonstersFiles.inl"
 
@@ -923,6 +924,16 @@ int oldmain() {
 #else
 		ns4::CMidiFile::m_sSettings.ui32SngUpdateHz = 60;
 #endif	// NS4_SNG_UPDATE_HZ
+#ifdef NS4_DCM_MASTER_VOLUME
+		ns4::CMidiFile::m_sSettings.ui16DcmMasterVolume = uint16_t( NS4_DCM_MASTER_VOLUME );
+#else
+		ns4::CMidiFile::m_sSettings.ui16DcmMasterVolume = 0x7FFF;
+#endif	// NS4_DCM_MASTER_VOLUME
+#ifdef NS4_DCM_LOOP
+		ns4::CMidiFile::m_sSettings.bDcmLoop = NS4_DCM_LOOP;
+#else
+		ns4::CMidiFile::m_sSettings.bDcmLoop = true;
+#endif	// NS4_DCM_LOOP
 		ns4::CMidiFile::m_sSettings.pvDriverBanks = &vBanks;
 #ifdef NS4_MUSYX
 		ns4::CMidiFile::m_sSettings.bMusyX = true;

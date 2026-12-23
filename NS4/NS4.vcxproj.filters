@@ -130,6 +130,12 @@
     <Filter Include="Header Files\Driver">
       <UniqueIdentifier>{540dcd40-c0cd-4335-b02f-b504cfa316f8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Dcm">
+      <UniqueIdentifier>{5bb9f628-28b5-48fe-8980-ad6df7461c38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Dcm">
+      <UniqueIdentifier>{7a5e6d96-00a5-4490-9bca-49d2fd3234bf}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Reverb\NS4Reverb.cpp">
@@ -158,6 +164,9 @@
     </ClCompile>
     <ClCompile Include="Src\MusyX\NS4MusyXDriver.cpp">
       <Filter>Source Files\MusyX</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Dcm\NS4DcmDriver.cpp">
+      <Filter>Source Files\Dcm</Filter>
     </ClCompile>
     <ClCompile Include="Src\Operator\NS4Operator.cpp">
       <Filter>Source Files\Operator</Filter>
@@ -244,6 +253,9 @@
     </ClInclude>
     <ClInclude Include="Src\MusyX\NS4MusyXDriver.h">
       <Filter>Header Files\MusyX</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Dcm\NS4DcmDriver.h">
+      <Filter>Header Files\Dcm</Filter>
     </ClInclude>
     <ClInclude Include="Src\Driver\NS4DriverVoiceEvents.h">
       <Filter>Header Files\Driver</Filter>
@@ -1244,6 +1256,9 @@
       <Filter>Header Files\Games</Filter>
     </None>
     <None Include="Src\Games\NS4WetrixFiles.inl">
+      <Filter>Header Files\Games</Filter>
+    </None>
+    <None Include="Src\Games\NS4TetrisphereFiles.inl">
       <Filter>Header Files\Games</Filter>
     </None>
   </ItemGroup>
