@@ -370,7 +370,7 @@ int oldmain() {
 //#include "Src/Games/NS4ClayFighterSculptorsCutFiles.inl"
 //#include "Src/Games/NS4MarioPartyFiles.inl"
 //#include "Src/Games/NS4MarioParty2Files.inl"
-//#include "Src/Games/NS4MarioParty3Files.inl"
+#include "Src/Games/NS4MarioParty3Files.inl"
 //#include "Src/Games/NS4BustAMove2ArcadeEditionFiles.inl"
 //#include "Src/Games/NS4TransformersBeastWarsTransmetalsFiles.inl"
 //#include "Src/Games/NS4BustAMove99Files.inl"
@@ -517,7 +517,7 @@ int oldmain() {
 //#include "Src/Games/NS4TamiyaRacing64ProtoFiles.inl"
 //#include "Src/Games/NS4VirtualProWrestling64Files.inl"
 //#include "Src/Games/NS4IndyRacing2000Files.inl"
-#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
+//#include "Src/Games/NS4IndianaJonesAndTheInfernalMachineFiles.inl"
 //#include "Src/Games/NS4WetrixFiles.inl"
 //#include "Src/Games/NS4TetrisphereFiles.inl"
 //#include "Src/Games/NS4SnowboardKids2Files.inl"
@@ -1400,6 +1400,14 @@ int oldmain() {
 		if ( dMasterVol != 1.0 ) {
 			ns4::CWavLib::ScaleSamples( aTrack0, dMasterVol );
 			ns4::CWavLib::ScaleSamples( aWet, dMasterVol );
+		}
+		{
+			const ns4::CMidiFile::NS4_MODIFIER * pmThis = ns4::CMidiFile::FindGlobalMod( ns4::CMidiFile::NS4_E_GLOBAL_SET_SONG_VOLUME, troOptions.ui32TotalMods, troOptions.pmMods );
+			if ( pmThis ) {
+				const double dSongVol = ns4::CMidiFile::MidiLevelToLinear( pmThis->dOperandDouble0, 0.0 );
+				ns4::CWavLib::ScaleSamples( aTrack0, dSongVol );
+				ns4::CWavLib::ScaleSamples( aWet, dSongVol );
+			}
 		}
 
 	

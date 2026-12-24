@@ -276,6 +276,7 @@ namespace ns4 {
 #define NS4_SET_PREFADE_DUR( DUR )								ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_PREFADE_DUR, NS4_DOUBLE_OP( 0, (DUR) )
 #define NS4_SET_FADE_START( START )								ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_FADE_START, NS4_DOUBLE_OP( 0, (START) )
 #define NS4_MARK_AS_BONUS										ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_AS_BONUS
+#define NS4_SET_SONG_VOLUME( LEVEL )							ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_SONG_VOLUME, NS4_DOUBLE_OP( 0, double( LEVEL ) )
 #define NS4_SET_ADSR_PERC_REL_RATE( VAL )						ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_PERC_RELEASE_ADSR, (VAL)
 #define NS4_SET_CHANNEL_OFFSET( VAL )							ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_SET_CHANNEL_OFFSET, (VAL)
 #define NS4_ADD_MIDI_FILE( FILE, KEEP_FIRST_TRK )				ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_ADD_MIDI_FILE, 0, KEEP_FIRST_TRK, 0, {}, {}, 0, 0, 0.0, 0.0, reinterpret_cast<const char *>(FILE)
