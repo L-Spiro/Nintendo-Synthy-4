@@ -1349,6 +1349,14 @@
 
 		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_MUTE_TAGGED_TRACKS },
 	   } },
+{ u8"110 Banjo-Kazooie (U) (V1.0) 0000005E 00D6A280 Click Clock Wood (Spring).mid", u8"Banjo-Kazooie (U) (V1.0) 0000005E 00D6A280 Click Clock Wood - Spring.mid TrackParseDebug.txt", u8"Click Clock Wood (Spring Sans MFX)", 0,
+	3 + 1, {
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 11 - 1 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 13 - 1 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 14 - 1 },
+
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_MUTE_TAGGED_TRACKS },
+	   } },
 { u8"114 Banjo-Kazooie (U) (V1.0) 00000046 00D53FC0 Inside the Treetops.mid", u8"Banjo-Kazooie (U) (V1.0) 00000046 00D53FC0 Click Clock Wood - Inside the treetops.mid TrackParseDebug.txt", u8"Inside the Treetops (Sans SFX)", 0,
 	3 + 1, {
 		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 1 - 1 },

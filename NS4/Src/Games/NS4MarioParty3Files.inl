@@ -9,6 +9,7 @@
 #define NS4_CURVE							40.0
 #define NS4_OUT_DIRECTORY					u8"C:\\N64OST\\Mario Party 3\\"
 #define NS4_OUT_DIRECTORY_NUMBERS			NS4_OUT_DIRECTORY u8"Numbered\\"
+#define NS4_WET_FILTER_FREQ					4587.0 * 2.0
 #define NS4_VIB_DELAY_SCALE					0.5
 //#define NS4_TREM_RATE_SCALE					0.5
 #define NS4_TREM_DELAY_SCALE				0.5
@@ -28,6 +29,18 @@
 { u8"Mario Party 3 (U) 00000002 01885CA0 Title Screen.mid", u8"Mario Party 3 (U) 00000002 01885CA0 Title Screen.mid TrackParseDebug.txt", u8"Title Screen", 0x2F },
 { u8"Mario Party 3 (U) 00000003 018872A8 Select File.mid", u8"Mario Party 3 (U) 00000003 018872A8 Select File.mid TrackParseDebug.txt", u8"File Select (Select File)", 0x18 },
 { u8"Mario Party 3 (U) 00000004 01888378 Castle Grounds.mid", u8"Mario Party 3 (U) 00000004 01888378 Castle Grounds.mid TrackParseDebug.txt", u8"The Castle Square (Castle Grounds)", 0x15 },
+{ u8"Mario Party 3 (U) 00000004 01888378 Castle Grounds.mid", u8"Mario Party 3 (U) 00000004 01888378 Castle Grounds.mid TrackParseDebug.txt", u8"The Castle Square (Castle Grounds Sans SFX)", 0x15,
+	5 + 1 + 1, {
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 7 - 1 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 8 - 1 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 10 - 1 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 11 - 1 },
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_TAG_TRACK_BY_CHNL, 12 - 1 },
+
+		{ ns4::CMidiFile::NS4_ES_PRE_UNROLL, ns4::CMidiFile::NS4_E_MUTE_TAGGED_TRACKS },
+
+		{ ns4::CMidiFile::NS4_ES_POST_SUPPLEMENTAL, ns4::CMidiFile::NS4_E_START_AT_TICK, 0, 0, 0, { 3, 1, 2, 0 } },
+	   } },
 { u8"Mario Party 3 (U) 00000006 0188A580 Staff Roll.mid", u8"Mario Party 3 (U) 00000006 0188A580 Staff Roll.mid TrackParseDebug.txt", u8"Staff Roll (Staff Credits)", 0x34 },
 { u8"Mario Party 3 (U) 00000007 0188F8C8 Inside the Castle.mid", u8"Mario Party 3 (U) 00000007 0188F8C8 Inside the Castle.mid TrackParseDebug.txt", u8"Inside the Castle", 0x0C },
 { u8"Mario Party 3 (U) 00000008 01890D78 Free-Play Room.mid", u8"Mario Party 3 (U) 00000008 01890D78 Free-Play Room.mid TrackParseDebug.txt", u8"Free Play Room (Free-Play Room)", 0x2D },
