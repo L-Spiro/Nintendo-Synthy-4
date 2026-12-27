@@ -15,7 +15,7 @@
 #define NS4_ANTI_ALIASING_LEVEL				2
 #define NS4_ANTI_ALIASING_HZ				20000.0
 
-
+{ u8"Mahjong Master (J) 00000000 003A8AF0.mid", u8"Mahjong Master (J) 00000000 003A8AF0.mid TrackParseDebug.txt", u8"Konami Logo", 0 },
 { u8"Mahjong Master (J) 0000000F 003AEE60.mid", u8"Mahjong Master (J) 0000000F 003AEE60.mid TrackParseDebug.txt", u8"Opening", 0 },
 { u8"Mahjong Master (J) 00000002 003A91D0.mid", u8"Mahjong Master (J) 00000002 003A91D0.mid TrackParseDebug.txt", u8"Introduction", 0 },
 { u8"Mahjong Master (J) 0000000C 003AD2B0.mid", u8"Mahjong Master (J) 0000000C 003AD2B0.mid TrackParseDebug.txt", u8"Match Theme 1", 0 },
@@ -28,7 +28,7 @@
 { u8"Mahjong Master (J) 00000011 003B0810.mid", u8"Mahjong Master (J) 00000011 003B0810.mid TrackParseDebug.txt", u8"Free Mode Theme", 0 },
 { u8"Mahjong Master (J) 00000016 003B41D0.mid", u8"Mahjong Master (J) 00000016 003B41D0.mid TrackParseDebug.txt", u8"Battle Mode Theme", 0 },
 
-//{ u8"Mahjong Master (J) 00000000 003A8AF0.mid", u8"Mahjong Master (J) 00000000 003A8AF0.mid TrackParseDebug.txt", u8"00000000 003A8AF0", 0 },
+
 { u8"Mahjong Master (J) 00000001 003A8BD0.mid", u8"Mahjong Master (J) 00000001 003A8BD0.mid TrackParseDebug.txt", u8"00000001 003A8BD0", 0 },
 
 { u8"Mahjong Master (J) 00000003 003A9E80.mid", u8"Mahjong Master (J) 00000003 003A9E80.mid TrackParseDebug.txt", u8"00000003 003A9E80", 0 },
