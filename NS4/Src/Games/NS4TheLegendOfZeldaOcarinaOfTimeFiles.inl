@@ -359,7 +359,13 @@
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000041 00A62D40 Across the Finish Line.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000041 00A62D40 Across the Finish Line.mid TrackParseDebug.txt", u8"Horse Race Goal", 0x11 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000042 00A62D40 Ingo Loses.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000042 00A62D40 Ingo Loses.mid TrackParseDebug.txt", u8"Ingo’s Theme", 0x11 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000003B 00A62D40 Got Epona!.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000003B 00A62D40 Got Epona!.mid TrackParseDebug.txt", u8"Escape From Lon Lon Ranch", 0x03 },
-{ u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000019 00A62D40 Kakariko Village (Strings).mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000019 00A62D40 Kakariko Village (Strings).mid TrackParseDebug.txt", u8"Kakariko Village Orchestra Version", 0x03 },
+{ u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000019 00A62D40 Kakariko Village (Strings).mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000019 00A62D40 Kakariko Village (Strings).mid TrackParseDebug.txt", u8"Kakariko Village Orchestra Version", 0x03,
+	3, {
+		{ ns4::CMidiFile::NS4_ES_POST_SUPPLEMENTAL, ns4::CMidiFile::NS4_E_REMOVE_ALL_EVENTS_FROM_TICK, 0, 0, 0, { 204, 2, 1, 0 } },
+		{ ns4::CMidiFile::NS4_ES_POST_SUPPLEMENTAL, ns4::CMidiFile::NS4_E_SET_LOOP_POINTS_ALL_TRACKS, 0, 0, 0, { 166, 1, 1, 0 }, { 204, 2, 1, 0 } },
+		{ ns4::CMidiFile::NS4_ES_POST_SUPPLEMENTAL, ns4::CMidiFile::NS4_E_START_AT_TICK, 0, 0, 0, { 164, 3, 1, 0 } },
+	},
+},
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000049 00A62D40 Song of Storms.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000049 00A62D40 Song of Storms.mid TrackParseDebug.txt", u8"Ocarina “Song of Storms”", 0x00 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004C 00A62D40 Inside the Windmill.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004C 00A62D40 Inside the Windmill.mid TrackParseDebug.txt", u8"Windmill Hut", 0x08,
 	1, {
