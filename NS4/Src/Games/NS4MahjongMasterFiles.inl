@@ -1,5 +1,6 @@
 ﻿#define NS4_GAME							u8"Mahjong Master"
 #define NS4_YEAR							u8"1996"
+#define NS4_COMPOSER						u8"Tomoya Tomita, Nobuyuki Akena, Shigeru Araki, Seisuke Ito, Ayumu Kashizaki, and Yusuke Kato"
 #define NS4_FOLDER							u8"Mahjong Master"
 #define NS4_BANK							u8"00"
 #define NS4_REVERB_TRACKS					1
@@ -27,25 +28,24 @@
 { u8"Mahjong Master (J) 0000000A 003AC450.mid", u8"Mahjong Master (J) 0000000A 003AC450.mid TrackParseDebug.txt", u8"Mahjong Network Groove Theme", 0 },
 { u8"Mahjong Master (J) 00000011 003B0810.mid", u8"Mahjong Master (J) 00000011 003B0810.mid TrackParseDebug.txt", u8"Free Mode Theme", 0 },
 { u8"Mahjong Master (J) 00000016 003B41D0.mid", u8"Mahjong Master (J) 00000016 003B41D0.mid TrackParseDebug.txt", u8"Battle Mode Theme", 0 },
+{ u8"Mahjong Master (J) 00000005 003AB420.mid", u8"Mahjong Master (J) 00000005 003AB420.mid TrackParseDebug.txt", u8"Result (Player Wins)", 0 },
+{ u8"Mahjong Master (J) 00000009 003ABF30.mid", u8"Mahjong Master (J) 00000009 003ABF30.mid TrackParseDebug.txt", u8"Result (Opponent Wins)", 0 },
+{ u8"Mahjong Master (J) 00000019 003B59C0.mid", u8"Mahjong Master (J) 00000019 003B59C0.mid TrackParseDebug.txt", u8"Win Jingle", 0 },
+
+{ u8"Mahjong Master (J) 00000001 003A8BD0.mid", u8"Mahjong Master (J) 00000001 003A8BD0.mid TrackParseDebug.txt", u8"Mode Theme 1", 0 },
+{ u8"Mahjong Master (J) 00000003 003A9E80.mid", u8"Mahjong Master (J) 00000003 003A9E80.mid TrackParseDebug.txt", u8"Mode Theme 2", 0 },
+{ u8"Mahjong Master (J) 00000004 003AAAE0.mid", u8"Mahjong Master (J) 00000004 003AAAE0.mid TrackParseDebug.txt", u8"Mode Theme 3", 0 },
+{ u8"Mahjong Master (J) 00000012 003B1320.mid", u8"Mahjong Master (J) 00000012 003B1320.mid TrackParseDebug.txt", u8"Mode Theme 4", 0 },
+
+{ u8"Mahjong Master (J) 00000014 003B2190.mid", u8"Mahjong Master (J) 00000014 003B2190.mid TrackParseDebug.txt", u8"Ending", 0 },
+
+{ u8"Mahjong Master (J) 00000006 003AB770.mid", u8"Mahjong Master (J) 00000006 003AB770.mid TrackParseDebug.txt", u8"Unknown 1", 0 },
+{ u8"Mahjong Master (J) 00000008 003ABE40.mid", u8"Mahjong Master (J) 00000008 003ABE40.mid TrackParseDebug.txt", u8"Unknown 2", 0 },
+{ u8"Mahjong Master (J) 00000013 003B1B70.mid", u8"Mahjong Master (J) 00000013 003B1B70.mid TrackParseDebug.txt", u8"Unknown 3", 0 },
+{ u8"Mahjong Master (J) 00000015 003B3A20.mid", u8"Mahjong Master (J) 00000015 003B3A20.mid TrackParseDebug.txt", u8"Unknown 4", 0 },
+{ u8"Mahjong Master (J) 00000017 003B4A80.mid", u8"Mahjong Master (J) 00000017 003B4A80.mid TrackParseDebug.txt", u8"Unknown 5", 0 },
 
 
-{ u8"Mahjong Master (J) 00000001 003A8BD0.mid", u8"Mahjong Master (J) 00000001 003A8BD0.mid TrackParseDebug.txt", u8"00000001 003A8BD0", 0 },
-
-{ u8"Mahjong Master (J) 00000003 003A9E80.mid", u8"Mahjong Master (J) 00000003 003A9E80.mid TrackParseDebug.txt", u8"00000003 003A9E80", 0 },
-{ u8"Mahjong Master (J) 00000004 003AAAE0.mid", u8"Mahjong Master (J) 00000004 003AAAE0.mid TrackParseDebug.txt", u8"00000004 003AAAE0", 0 },
-{ u8"Mahjong Master (J) 00000005 003AB420.mid", u8"Mahjong Master (J) 00000005 003AB420.mid TrackParseDebug.txt", u8"00000005 003AB420", 0 },
-{ u8"Mahjong Master (J) 00000006 003AB770.mid", u8"Mahjong Master (J) 00000006 003AB770.mid TrackParseDebug.txt", u8"00000006 003AB770", 0 },
-{ u8"Mahjong Master (J) 00000007 003ABAE0.mid", u8"Mahjong Master (J) 00000007 003ABAE0.mid TrackParseDebug.txt", u8"00000007 003ABAE0", 0 },
-{ u8"Mahjong Master (J) 00000008 003ABE40.mid", u8"Mahjong Master (J) 00000008 003ABE40.mid TrackParseDebug.txt", u8"00000008 003ABE40", 0 },
-{ u8"Mahjong Master (J) 00000009 003ABF30.mid", u8"Mahjong Master (J) 00000009 003ABF30.mid TrackParseDebug.txt", u8"00000009 003ABF30", 0 },
-
-
-{ u8"Mahjong Master (J) 00000012 003B1320.mid", u8"Mahjong Master (J) 00000012 003B1320.mid TrackParseDebug.txt", u8"00000012 003B1320", 0 },
-{ u8"Mahjong Master (J) 00000013 003B1B70.mid", u8"Mahjong Master (J) 00000013 003B1B70.mid TrackParseDebug.txt", u8"00000013 003B1B70", 0 },
-{ u8"Mahjong Master (J) 00000014 003B2190.mid", u8"Mahjong Master (J) 00000014 003B2190.mid TrackParseDebug.txt", u8"00000014 003B2190", 0 },
-{ u8"Mahjong Master (J) 00000015 003B3A20.mid", u8"Mahjong Master (J) 00000015 003B3A20.mid TrackParseDebug.txt", u8"00000015 003B3A20", 0 },
-
-{ u8"Mahjong Master (J) 00000017 003B4A80.mid", u8"Mahjong Master (J) 00000017 003B4A80.mid TrackParseDebug.txt", u8"00000017 003B4A80", 0 },
-
-{ u8"Mahjong Master (J) 00000019 003B59C0.mid", u8"Mahjong Master (J) 00000019 003B59C0.mid TrackParseDebug.txt", u8"00000019 003B59C0", 0 },
 { u8"Mahjong Master (J) 0000001A 003B5AD0.mid", u8"Mahjong Master (J) 0000001A 003B5AD0.mid TrackParseDebug.txt", u8"0000001A 003B5AD0", 0 },
+
+{ u8"Mahjong Master (J) 00000007 003ABAE0.mid", u8"Mahjong Master (J) 00000007 003ABAE0.mid TrackParseDebug.txt", u8"Unused", 0 },
