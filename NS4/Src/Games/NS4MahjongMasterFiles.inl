@@ -31,7 +31,7 @@
 { u8"Mahjong Master (J) 00000005 003AB420.mid", u8"Mahjong Master (J) 00000005 003AB420.mid TrackParseDebug.txt", u8"Result (Player Wins)", 0 },
 { u8"Mahjong Master (J) 00000009 003ABF30.mid", u8"Mahjong Master (J) 00000009 003ABF30.mid TrackParseDebug.txt", u8"Result (Opponent Wins)", 0 },
 { u8"Mahjong Master (J) 00000019 003B59C0.mid", u8"Mahjong Master (J) 00000019 003B59C0.mid TrackParseDebug.txt", u8"Win Jingle", 0 },
-
+{ u8"Mahjong Master (J) 0000001A 003B5AD0.mid", u8"Mahjong Master (J) 0000001A 003B5AD0.mid TrackParseDebug.txt", u8"Cutscene", 0 },
 { u8"Mahjong Master (J) 00000001 003A8BD0.mid", u8"Mahjong Master (J) 00000001 003A8BD0.mid TrackParseDebug.txt", u8"Mode Theme 1", 0 },
 { u8"Mahjong Master (J) 00000003 003A9E80.mid", u8"Mahjong Master (J) 00000003 003A9E80.mid TrackParseDebug.txt", u8"Mode Theme 2", 0 },
 { u8"Mahjong Master (J) 00000004 003AAAE0.mid", u8"Mahjong Master (J) 00000004 003AAAE0.mid TrackParseDebug.txt", u8"Mode Theme 3", 0 },
@@ -46,6 +46,6 @@
 { u8"Mahjong Master (J) 00000017 003B4A80.mid", u8"Mahjong Master (J) 00000017 003B4A80.mid TrackParseDebug.txt", u8"Unknown 5", 0 },
 
 
-{ u8"Mahjong Master (J) 0000001A 003B5AD0.mid", u8"Mahjong Master (J) 0000001A 003B5AD0.mid TrackParseDebug.txt", u8"0000001A 003B5AD0", 0 },
+
 
 { u8"Mahjong Master (J) 00000007 003ABAE0.mid", u8"Mahjong Master (J) 00000007 003ABAE0.mid TrackParseDebug.txt", u8"Unused", 0 },

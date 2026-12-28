@@ -67,7 +67,7 @@
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004A 00A62D40 Navi's Flying Around.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004A 00A62D40 Navi's Flying Around.mid TrackParseDebug.txt", u8"Fairy Flying", 0x03 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000001F 00A62D40 Inside My Home.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000001F 00A62D40 Inside My Home.mid TrackParseDebug.txt", u8"House", 0x03,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },	// Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000003C 00A62D40 Kokiri Forest.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000003C 00A62D40 Kokiri Forest.mid TrackParseDebug.txt", u8"Kokiri Forest", 0x0F,
@@ -265,7 +265,7 @@
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000001D 00A62D40 Market.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000001D 00A62D40 Market.mid TrackParseDebug.txt", u8"Market", 0x05,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },	// Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004E 00A62D40 Games 'n' Fun.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004E 00A62D40 Games 'n' Fun.mid TrackParseDebug.txt", u8"Shooting Gallery", 0x14,
@@ -275,26 +275,26 @@
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002D 00A62D40 Sneaking Through the Castle.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002D 00A62D40 Sneaking Through the Castle.mid TrackParseDebug.txt", u8"Hyrule Castle Courtyard", 0x03,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF }, // Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000051 00A62D40 And It's....mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000051 00A62D40 And It's....mid TrackParseDebug.txt", u8"Enter Zelda", 0x03 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000046 00A62D40 Zelda's Lullaby.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000046 00A62D40 Zelda's Lullaby.mid TrackParseDebug.txt", u8"Ocarina “Zelda’s Lullaby”", 0x00 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000029 00A62D40 Zelda's Courtyard.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000029 00A62D40 Zelda's Courtyard.mid TrackParseDebug.txt", u8"Zelda’s Theme", 0x09,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF }, // Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000045 00A62D40 Epona's Song.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000045 00A62D40 Epona's Song.mid TrackParseDebug.txt", u8"Ocarina “Epona’s Song”", 0x00 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002F 00A62D40 Lon Lon Ranch.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000002F 00A62D40 Lon Lon Ranch.mid TrackParseDebug.txt", u8"Lon Lon Ranch", 0x0D,
 	2, {
 		{ ns4::CMidiFile::NS4_ES_POST_SUPPLEMENTAL, ns4::CMidiFile::NS4_E_SET_ADSR_VIBRATO_MAPPING, 0, ns4::CMidiFile::NS4_AVM_TREMOLO },
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF }, // Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000006C 00A62D40 Gotta Catch 'Em All.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000006C 00A62D40 Gotta Catch 'Em All.mid TrackParseDebug.txt", u8"Mini-Game", 0x03,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },	// Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000027 00A62D40 Kakariko Village (Guitar).mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000027 00A62D40 Kakariko Village (Guitar).mid TrackParseDebug.txt", u8"Kakariko Village", 0x08,
@@ -369,7 +369,7 @@
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000049 00A62D40 Song of Storms.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000049 00A62D40 Song of Storms.mid TrackParseDebug.txt", u8"Ocarina “Song of Storms”", 0x00 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004C 00A62D40 Inside the Windmill.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 0000004C 00A62D40 Inside the Windmill.mid TrackParseDebug.txt", u8"Windmill Hut", 0x08,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF }, // Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000034 00A62D40 Minuet of Forest.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000034 00A62D40 Minuet of Forest.mid TrackParseDebug.txt", u8"Minuet of Woods", 0x12 },
@@ -399,7 +399,7 @@
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000036 00A62D40 Requiem of Spirit.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000036 00A62D40 Requiem of Spirit.mid TrackParseDebug.txt", u8"Requiem of Spirit", 0x12 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000061 00A62D40 Kotake and Koume.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000061 00A62D40 Kotake and Koume.mid TrackParseDebug.txt", u8"Kotake & Koume’s Theme", 0x1D,
 	1, {
-		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF }, // Guess.
+		{ ns4::CMidiFile::NS4_ES_MASTER, ns4::CMidiFile::NS4_E_GLOBAL_SET_REVERB, 0, ns4::CReverb::NS4_T_DELAY_0C00_2FFF },
 	},
 },
 { u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000052 00A62D40 Zelda in the Sky.mid", u8"Legend of Zelda, The - Ocarina of Time (U) (V1.2) 00000052 00A62D40 Zelda in the Sky.mid TrackParseDebug.txt", u8"Meet Again Zelda", 0x03 },
